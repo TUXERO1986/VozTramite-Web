@@ -1,118 +1,100 @@
 [
  {
   "id": "HU-001",
-  "nombre": "Modo de baja conectividad para optimización de recursos.",
-  "desc": "Como usuario en una zona con baja señal quiero que la plataforma cargue una versión ligera para poder realizar mis trámites de manera fluida a pesar de tener una conexión de internet inestable o lenta.",
+  "nombre": "Práctica guiada de voz en el primer uso",
+  "desc": "Como adulto mayor que usa VozTrámite por primera vez, quiero practicar cómo hablarle al asistente antes de empezar mi trámite, para sentir confianza y no equivocarme al usar el micrófono.",
   "ca": [
    [
     "CA-01",
-    "La interfaz debe detectar automáticamente si la velocidad de red es baja y ofrecer la opción de activar el modo ligero o de texto."
+    "Al primer uso se ofrece una práctica opcional de 15 s (por ejemplo, «Di tu nombre») con un indicador grande de que el asistente escucha."
    ],
    [
     "CA-02",
-    "Los elementos visuales pesados deben comprimirse o sustituirse por componentes textuales de carga inmediata."
+    "La práctica se puede omitir o repetir; nada de lo dicho en ella se guarda."
    ],
    [
     "CA-03",
-    "El sistema debe notificar al usuario de manera clara cuando el sistema funcione con limitaciones de red."
+    "Al terminar, el asistente confirma en voz alta que el micrófono funciona o explica cómo activarlo, y ofrece el teclado."
    ]
   ],
   "es": [
    [
-    "ES-01: Activación del modo de baja conectividad",
-    "Que el usuario navega desde una zona rural con señal deficiente",
-    "El sistema detecta una tasa de transferencia de datos muy baja",
-    "La plataforma muestra una alerta sugiriendo activar la versión ligera"
+    "ES-01: Práctica aceptada",
+    "Dado la persona abre VozTrámite por primera vez",
+    "Cuando acepta la práctica y dice su nombre",
+    "Entonces el asistente muestra lo que entendió y confirma que puede empezar."
    ],
    [
-    "ES-02: Reducción de elementos gráficos",
-    "Que el usuario tiene activado el modo de baja conectividad",
-    "El usuario accede a un formulario o trámite del Estado",
-    "Las imágenes pesadas se ocultan o muestran en baja resolución para agilizar la carga"
-   ],
-   [
-    "ES-03: Notificación de estado de red",
-    "Que el usuario se encuentra realizando un proceso de trámite",
-    "Ocurre una caída temporal o intermitencia en la señal",
-    "El sistema muestra un aviso de advertencia sobre la inestabilidad sin perder el progreso"
+    "ES-02: Sin permiso de micrófono",
+    "Dado el navegador no tiene permiso de micrófono",
+    "Cuando la persona intenta la práctica",
+    "Entonces el asistente explica cómo activarlo y ofrece continuar con el teclado."
    ]
   ]
  },
  {
   "id": "HU-002",
-  "nombre": "Asistencia por voz para evitar la escritura manual.",
-  "desc": "Como usuario con dificultades para redactar en dispositivos móviles quiero interactuar mediante comandos y respuestas habladas para completar los campos obligatorios de mi trámite de forma rápida y natural.",
+  "nombre": "Dictado tolerante a pausas",
+  "desc": "Como adulto mayor que habla despacio, quiero que el asistente espere mis pausas y me deje dictar la fecha por partes, para no tener que repetir mis datos.",
   "ca": [
    [
     "CA-01",
-    "La interfaz debe incorporar un botón visible de micrófono para activar el dictado."
+    "Existe un modo «Hablo despacio» que amplía el silencio permitido antes de cortar la escucha."
    ],
    [
     "CA-02",
-    "El sistema debe transcribir la voz del usuario a texto dentro del formulario."
+    "La fecha se puede dictar en tres partes (día, mes y año) y cada parte se confirma."
    ],
    [
     "CA-03",
-    "El sistema debe emitir confirmaciones  breves para verificar que la información dictada fue comprendida correctamente."
+    "Si la fecha no se entiende dos veces, se ofrece elegirla con controles grandes."
    ]
   ],
   "es": [
    [
-    "ES-01: Uso del botón de voz",
-    "Que el usuario visualiza un campo de respuesta en la interfaz",
-    "El usuario presiona el botón de micrófono y pronuncia su respuesta",
-    "El sistema captura el audio y lo traduce automáticamente a texto en el campo"
+    "ES-01: Pausa larga tolerada",
+    "Dado el modo «Hablo despacio» activo",
+    "Cuando la persona hace una pausa de 3 s al dictar",
+    "Entonces el asistente sigue escuchando."
    ],
    [
-    "ES-02:Validación de datos por voz",
-    "Que el usuario ha completado un campo mediante dictado hablado",
-    "El sistema procesa la información transcrita",
-    "El asistente reproduce en audio el texto capturado para su confirmación"
-   ],
-   [
-    "ES-03: Manejo de errores de audio",
-    "Que el usuario utiliza el comando de voz en un entorno con ruido",
-    "El sistema no logra captar o comprender la instrucción hablada",
-    "El sistema solicita amablemente repetir la frase mediante un mensaje claro y sencillo"
+    "ES-02: Fecha dictada por partes",
+    "Dado la persona dicta solo el día",
+    "Cuando el asistente lo confirma",
+    "Entonces pregunta el mes y luego el año."
    ]
   ]
  },
  {
   "id": "HU-003",
-  "nombre": "Recuperación y almacenamiento local ante cortes de señal.",
-  "desc": "Como usuario expuesto a cortes repentinos de internet quiero que mis respuestas sean guardadas automáticamente en la memoria temporal del dispositivo para no perder mi avance si la señal se interrumpe a mitad del trámite.",
+  "nombre": "Aviso previo en la verificación de identidad simulada",
+  "desc": "Como ciudadano no familiarizado con la autenticación digital, quiero saber antes de empezar que la verificación es una simulación con intentos que no bloquean nada, para responder sin miedo.",
   "ca": [
    [
     "CA-01",
-    "El sistema debe respaldar de forma local cada respuesta ingresada de manera inmediata."
+    "Antes de la primera pregunta se informa que es una verificación simulada, que hay 2 intentos y que no se bloquea ninguna cuenta real."
    ],
    [
     "CA-02",
-    "Al restablecerse la conexión, la plataforma debe sincronizar automáticamente los datos guardados sin exigir al usuario reiniciar el proceso."
+    "Cada pregunta muestra un ejemplo de respuesta y la opción visible de responder escribiendo."
    ],
    [
     "CA-03",
-    "Debe mostrarse un indicador visual que señale si los datos están resguardados localmente o sincronizados con la nube."
+    "Tras un error se da una pista progresiva antes de ofrecer la alternativa."
    ]
   ],
   "es": [
    [
-    "ES-01: Uso del botón de voz",
-    "Que el usuario está respondiendo un formulario paso a paso",
-    "El usuario presiona el botón de micrófono y pronuncia su respuesta",
-    "Las respuestas ingresadas se almacenan de manera segura en el caché del dispositivo"
+    "ES-01: Aviso antes de la primera pregunta",
+    "Dado la persona entra al paso de identidad",
+    "Cuando se muestra la primera pregunta",
+    "Entonces ya vio el aviso de simulación y de intentos."
    ],
    [
-    "ES-02: Sincronización al recuperar red",
-    "Que el usuario tenía datos almacenados localmente tras un corte de señal",
-    "La red de internet vuelve a estar disponible en el dispositivo",
-    "La aplicación sincroniza automáticamente la información pendiente con el servidor"
-   ],
-   [
-    "ES-03: Indicador de estado de respaldo",
-    "Que el usuario está interactuando con la plataforma en zonas de riesgo de cobertura",
-    "El usuario observa la esquina superior de la interfaz",
-    "Se visualiza un icono claro que indica que el progreso está respaldado localmente"
+    "ES-02: Pista tras el primer error",
+    "Dado un primer error",
+    "Cuando la persona vuelve a intentarlo",
+    "Entonces recibe una pista antes de la alternativa."
    ]
   ]
  },
