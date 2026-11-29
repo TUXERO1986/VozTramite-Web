@@ -6,16 +6,25 @@
   <title>VozTrámite · Trámites del Estado conversando</title>
   <meta name="description" content="Prepara tus trámites del Estado hablando o tocando, un paso a la vez y con palabras sencillas. Funciona con poca señal. No es un servicio oficial del Estado." />
   <meta name="theme-color" content="#1740D1" />
+  <link rel="canonical" href="https://tuxero1986.github.io/VozTramite-Web/pages/index.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_PE" />
+  <meta property="og:site_name" content="VozTrámite" />
+  <meta property="og:title" content="VozTrámite · Trámites del Estado conversando" />
+  <meta property="og:description" content="Prepara tus trámites del Estado hablando o tocando, un paso a la vez y con palabras sencillas. Funciona con poca señal. No es un servicio oficial del Estado." />
+  <meta property="og:url" content="https://tuxero1986.github.io/VozTramite-Web/pages/index.html" />
+  <meta property="og:image" content="https://tuxero1986.github.io/VozTramite-Web/assets/images/voztramite-horizontal-fondo-claro.svg" />
+  <meta property="og:image:alt" content="Logo de VozTrámite" />
   <link rel="icon" href="../favicon.ico" />
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon-180.png" />
   <link rel="preload" href="../assets/fonts/instrument-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/styles.css?v=1.1.2" />
 </head>
 <body>
   <a class="skip-link" href="#/tramite" id="skip-asistente">Ir al asistente</a>
 
   <!-- Biblioteca de íconos (trazo 2 px, remates redondeados, rejilla 24 px) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z"/><path d="M19 3v4M17 5h4"/></symbol>
       <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
@@ -76,23 +85,29 @@
         <a href="#/conexion" data-nav="conexion" class="nav-ext" data-tip="Conexión" aria-label="Conexión" title="Conexión"><svg class="i" aria-hidden="true"><use href="#i-wifi"/></svg><span class="lbl">Conexión</span></a>
         <a href="#/glosario" data-nav="glosario" data-tip="Glosario" aria-label="Glosario" title="Glosario"><svg class="i" aria-hidden="true"><use href="#i-book-open"/></svg><span class="lbl">Glosario</span></a>
         <a href="#/ajustes" data-nav="ajustes" class="nav-ext" data-tip="Ajustes" aria-label="Ajustes" title="Ajustes"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg><span class="lbl">Ajustes</span></a>
+        <a href="#/ayuda" data-nav="ayuda" class="nav-ext" data-tip="Ayuda" aria-label="Ayuda" title="Ayuda"><svg class="i" aria-hidden="true"><use href="#i-help"/></svg><span class="lbl">Ayuda</span></a>
         <a href="#/perfil" data-nav="perfil" class="nav-perfil" data-tip="Perfil" aria-label="Perfil" title="Perfil"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg><span class="lbl">Perfil</span></a>
       </nav>
       <div class="side-foot">
         <span class="chip ok js-chip-conn" id="chip-conexion" role="status" data-hu="HU-008"><svg class="i" width="18" height="18"><use href="#i-wifi"/></svg><span class="ct">Conexión buena</span></span>
         <a class="user-card" href="#/perfil" data-nav="perfil" data-tip="Mi perfil" id="user-card" aria-label="Mi perfil" title="Mi perfil"><span class="avatar" id="avatar-side" aria-hidden="true"></span><span class="uc-txt"><b id="uc-nombre">Mi perfil</b><small>Ver mi perfil</small></span></a>
-        <p class="proyecto">Proyecto académico · UPC · HCI for UX Design · Grupo 1</p>
       </div>
     </aside>
 
     <div class="main-col">
+      <!-- Modo prueba (para quien modera): solo se ve mientras está activo -->
+      <div class="banda-prueba" id="banda-prueba" role="region" aria-label="Modo prueba" hidden>
+        <p class="bp-txt" id="bp-txt"></p>
+        <button class="btn btn-outline" type="button" id="bp-terminar">Terminar sesión</button>
+      </div>
+
       <!-- ===================== BARRA SUPERIOR -->
       <header class="site-header" data-hu="HU-033">
         <a class="top-brand" href="#/inicio" aria-label="VozTrámite, ir al inicio"><img src="../assets/images/voztramite-horizontal-fondo-claro.svg" alt="VozTrámite" width="130" height="30" /></a>
         <span class="top-title" id="top-title" aria-hidden="true">Inicio</span>
         <div class="header-tools">
           <a class="chip ok js-chip-conn" id="chip-conexion-top" href="#/conexion" aria-label="Conexión buena. Abrir Conexión"><svg class="i" width="18" height="18"><use href="#i-wifi"/></svg><span class="ct">Conexión buena</span></a>
-          <button class="btn btn-outline" id="btn-ajustes" type="button"><svg aria-hidden="true"><use href="#i-sliders"/></svg><span class="hide-sm">Ajustes de lectura</span><span class="sr-only">Ajustes</span></button>
+          <button class="btn btn-outline" id="btn-ajustes" type="button"><svg aria-hidden="true"><use href="#i-sliders"/></svg><span class="hide-sm">Ajustes</span></button>
         </div>
       </header>
 
@@ -100,14 +115,14 @@
 
         <!-- ================================================== #/inicio · D01 -->
         <section class="view" data-view="inicio" id="vista-inicio" aria-labelledby="h-inicio">
-          <div class="view-in" style="--w:1040px">
+          <div class="view-in w-inicio">
             <h1 id="h-inicio">Hola, ¿qué trámite quieres preparar hoy?</h1>
             <p class="lead">Te acompaño paso a paso, con palabras sencillas. Responde con la voz o con el teclado, aunque tengas poca señal.</p>
 
             <div class="card continuar" id="card-continuar" hidden data-hu="HU-032">
               <span class="ico" aria-hidden="true"><svg><use href="#i-save"/></svg></span>
               <div class="continuar-txt"><h2>Continúa donde quedaste</h2><p id="continuar-txt" class="muted"></p></div>
-              <div class="continuar-acc"><a class="btn btn-primary" href="#/tramite">Continuar</a><button class="btn btn-outline" type="button" data-acc="reiniciar-ir">Empezar de nuevo</button></div>
+              <div class="continuar-acc"><a class="btn btn-primary" href="#/tramite">Continuar</a><button class="btn btn-outline" type="button" data-acc="reiniciar-ir">Empezar otro trámite</button></div>
             </div>
 
             <h2 class="h-sec">Elige tu trámite</h2>
@@ -134,13 +149,13 @@
 
         <!-- ============================================ #/tramite · D02–D06 -->
         <section class="view" data-view="tramite" id="vista-tramite" aria-labelledby="h-asist" hidden>
-          <div class="view-in" style="--w:1220px">
+          <div class="view-in w-asistente">
             <h1 id="h-asist" class="vista-h1">Prepara tu trámite</h1>
             <div id="asistente" class="app">
               <!-- Izquierda: avance -->
               <aside class="left" aria-label="Tu avance">
                 <div class="card" data-hu="HU-025">
-                  <h3>Tu avance</h3>
+                  <h2 class="h-card">Tu avance</h2>
                   <ol class="progreso" id="progreso"></ol>
                   <div class="barra" aria-hidden="true"><i id="barra"></i></div>
                 </div>
@@ -149,52 +164,72 @@
               <!-- Centro: conversación -->
               <div class="card conv" id="conv" aria-labelledby="conv-title">
                 <div class="conv-head">
-                  <span class="where" id="conv-title">Elige tu trámite</span>
-                  <span class="chip" id="chip-estado" role="status" aria-live="polite"><svg width="18" height="18"><use href="#i-mic"/></svg><span>Listo para escucharte</span></span>
-                </div>
-                <div class="conv-priv">
-                  <label class="switch" data-hu="HU-016"><span>Modo privado<small>Oculta tus datos en pantalla</small></span><input type="checkbox" id="sw-privado" /></label>
+                  <div class="head-l">
+                    <button class="btn btn-outline btn-atras" id="btn-atras" type="button" data-acc="atras" data-hu="HU-032" aria-label="Volver al paso anterior" hidden><svg aria-hidden="true"><use href="#i-arrow-l"/></svg>Atrás</button>
+                    <span class="where" id="conv-title">Elige tu trámite</span>
+                  </div>
+                  <div class="head-r">
+                    <label class="switch switch-min" for="sw-privado" data-hu="HU-016" title="Oculta tus datos en pantalla"><span>Privado</span><input type="checkbox" id="sw-privado" aria-describedby="priv-desc" /></label>
+                    <span class="sr-only" id="priv-desc">Modo privado: oculta tus datos en pantalla.</span>
+                    <span class="chip" id="chip-estado" role="status" aria-live="polite"><svg width="18" height="18"><use href="#i-mic"/></svg><span>Listo para escucharte</span></span>
+                  </div>
+                  <div class="head-prog" id="barra-fina" role="progressbar" aria-label="Avance del trámite" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1" aria-valuetext="Paso 1 de 6: Trámite"><i></i></div>
                 </div>
                 <div class="conv-body" id="conv-body" tabindex="-1" aria-live="polite"></div>
+                <details class="esencial" id="esencial" data-hu="HU-016">
+                  <summary><svg aria-hidden="true"><use href="#i-lock"/></svg><span>Privacidad y conexión</span></summary>
+                  <div class="esencial-in">
+                    <p><svg aria-hidden="true"><use href="#i-lock"/></svg><span>Uso el micrófono solo cuando tocas <b>Hablar</b>. Tu avance se guarda solo en este equipo. Yo preparo tu solicitud; tú decides dónde presentarla.</span></p>
+                    <p><span class="chip js-chip-conn" id="conn-esencial"></span><button class="btn btn-ghost" type="button" data-acc="reiniciar"><svg aria-hidden="true"><use href="#i-repeat"/></svg>Empezar otro trámite</button></p>
+                  </div>
+                </details>
                 <div class="conv-foot">
+                  <p class="estado-pie" id="estado-pie" aria-hidden="true"></p>
                   <button class="btn btn-primary btn-hablar grow" id="btn-hablar" aria-pressed="false" data-hu="HU-010"><svg><use href="#i-mic"/></svg><span id="btn-hablar-txt">Hablar</span></button>
                   <div class="tools" role="group" aria-label="Herramientas de la conversación">
-                    <button class="tool" id="t-repetir" data-hu="HU-006"><svg><use href="#i-speaker"/></svg><span class="t">Repetir</span></button>
                     <button class="tool" id="t-teclado" aria-pressed="false" data-hu="HU-039"><svg><use href="#i-keyboard"/></svg><span class="t">Teclado</span></button>
-                    <button class="tool" id="t-duda" data-hu="HU-030"><svg><use href="#i-message"/></svg><span class="t">Tengo una duda</span></button>
-                    <button class="tool" id="t-ayuda"><svg><use href="#i-help"/></svg><span class="t">Ayuda</span></button>
+                    <button class="tool-menu" id="t-menu" type="button" aria-expanded="false" aria-controls="menu-ayuda"><svg aria-hidden="true"><use href="#i-help"/></svg><span class="t">Ayuda</span></button>
+                    <div class="menu-fondo" id="menu-fondo" hidden></div>
+                    <div class="menu-ayuda" id="menu-ayuda" role="group" aria-labelledby="menu-ayuda-t">
+                      <p class="menu-tit" id="menu-ayuda-t">¿Con qué te ayudo?</p>
+                      <button class="tool" id="t-repetir" data-hu="HU-006" aria-label="Repetir: escuchar la instrucción de nuevo"><svg><use href="#i-speaker"/></svg><span class="t">Repetir</span></button>
+                      <button class="tool" id="t-duda" data-hu="HU-030"><svg><use href="#i-message"/></svg><span class="t">Tengo una duda</span></button>
+                      <button class="tool" id="t-ayuda" data-hu="HU-025" aria-pressed="false"><svg><use href="#i-help"/></svg><span class="t">¿Qué hago aquí?</span></button>
+                      <button class="menu-cerrar" id="menu-cerrar" type="button">Cerrar</button>
+                    </div>
                   </div>
+                  <div class="pie-acc" id="pie-acc" aria-label="Acción principal del paso" role="group" hidden></div>
                 </div>
               </div>
 
               <!-- Derecha: lo que voy entendiendo, ayuda, privacidad -->
               <aside class="right" aria-label="Lo que entiendo, ayuda y privacidad">
                 <div class="card" id="entendiendo-card">
-                  <h3>Lo que voy entendiendo</h3>
+                  <h2 class="h-card">Lo que voy entendiendo</h2>
                   <div id="entendiendo"></div>
                 </div>
                 <div class="card" id="ejemplo-card" data-hu="HU-027">
-                  <h3>Ejemplo para decir</h3>
-                  <p id="ejemplo" class="muted" style="margin:0"></p>
-                  <p style="margin:10px 0 0"><a href="#/glosario">¿Una palabra difícil? Abre el glosario</a></p>
+                  <h2 class="h-card">Ejemplo para decir</h2>
+                  <p id="ejemplo" class="muted m0"></p>
+                  <p class="mt10"><a href="#/glosario">¿Una palabra difícil? Abre el glosario</a></p>
                 </div>
                 <div class="card" id="card-preguntame" data-hu="HU-030">
-                  <h3>Pregúntame</h3>
-                  <p class="muted" style="margin:6px 0 10px">¿Algo no se entiende? Hazme una pregunta con tu voz o con el teclado.</p>
-                  <button class="btn btn-outline" id="btn-preguntame" type="button"><svg aria-hidden="true"><use href="#i-message"/></svg>Hacer una pregunta</button>
+                  <h2 class="h-card">Tengo una duda</h2>
+                  <p class="muted mt6 mb10">¿Algo no se entiende? Pregunta con tu voz o con el teclado.</p>
+                  <button class="btn btn-outline" id="btn-preguntame" type="button"><svg aria-hidden="true"><use href="#i-message"/></svg>Tengo una duda</button>
                 </div>
                 <div class="card" data-hu="HU-016">
-                  <h3>Antes de empezar</h3>
+                  <h2 class="h-card">Antes de empezar</h2>
                   <ul class="side-list">
                     <li><svg aria-hidden="true"><use href="#i-mic"/></svg><span>Uso el micrófono solo cuando tocas <b>Hablar</b>.</span></li>
                     <li><svg aria-hidden="true"><use href="#i-save"/></svg><span>Tu avance se guarda en este equipo.</span></li>
                     <li><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Yo preparo tu solicitud; tú decides dónde presentarla.</span></li>
                   </ul>
-                  <button class="btn btn-ghost" id="btn-reiniciar" type="button" style="margin-top:8px"><svg aria-hidden="true"><use href="#i-repeat"/></svg>Empezar de nuevo</button>
+                  <button class="btn btn-ghost mt8" id="btn-reiniciar" type="button"><svg aria-hidden="true"><use href="#i-repeat"/></svg>Empezar otro trámite</button>
                 </div>
                 <div class="card" data-hu="HU-011">
-                  <h3>Tu conexión</h3>
-                  <p id="conn-lado" style="margin:6px 0 0"></p>
+                  <h2 class="h-card">Tu conexión</h2>
+                  <p id="conn-lado" class="mt6"></p>
                 </div>
               </aside>
             </div>
@@ -203,32 +238,32 @@
 
         <!-- ========================================= #/conexion · D07/D08 -->
         <section class="view" data-view="conexion" id="vista-conexion" aria-labelledby="h-conn" hidden>
-          <div class="view-in" style="--w:980px">
+          <div class="view-in w-conexion">
             <p class="eyebrow">Baja conectividad</p>
             <h1 id="h-conn">Funciona aunque la señal falle</h1>
             <p class="lead">Mide tu conexión, activa el modo ligero y sigue: tu avance se guarda en tu equipo y se retoma cuando vuelve la señal.</p>
             <div class="grid-2">
               <div class="card" data-hu="HU-008">
-                <h3>Diagnóstico rápido</h3>
+                <h2 class="h-card">Diagnóstico rápido</h2>
                 <p class="muted">Mido cuánto tarda en cargar una imagen pequeña de esta página.</p>
                 <button class="btn btn-primary" id="btn-diag"><svg><use href="#i-wifi"/></svg>Medir mi conexión</button>
                 <div class="diag-result" id="diag-result" role="status" aria-live="polite"></div>
               </div>
               <div class="card" data-hu="HU-009">
-                <h3>Modo ligero y estado de red</h3>
+                <h2 class="h-card">Modo ligero y estado de red</h2>
                 <label class="switch"><span>Modo ligero<small>Sin imágenes pesadas ni animaciones</small></span><input type="checkbox" id="sw-ligero" /></label>
-                <p class="muted" style="margin:14px 0 4px">Prueba cómo funciona con otra señal:</p>
+                <p class="muted mt14">Prueba cómo funciona con otra señal:</p>
                 <div class="conn-grid" role="group" aria-label="Simular estado de conexión">
                   <button class="btn btn-outline" data-conn="buena"><svg><use href="#i-wifi"/></svg>Buena</button>
                   <button class="btn btn-outline" data-conn="regular"><svg><use href="#i-wifi"/></svg>Regular</button>
                   <button class="btn btn-outline" data-conn="debil"><svg><use href="#i-wifi"/></svg>Débil</button>
                   <button class="btn btn-outline" data-conn="sin"><svg><use href="#i-wifi-off"/></svg>Sin señal</button>
                 </div>
-                <p class="muted" style="margin:10px 0 0;font-size:var(--fs-cap)" id="conn-auto"></p>
+                <p class="muted nota-cap" id="conn-auto"></p>
               </div>
             </div>
-            <div class="card" id="conn-guardado-card" style="margin-top:24px" data-hu="HU-011">
-              <h3>Avance guardado y pendientes</h3>
+            <div class="card mt24" id="conn-guardado-card" data-hu="HU-011">
+              <h2 class="h-card">Avance guardado y pendientes</h2>
               <div id="conn-guardado"></div>
             </div>
           </div>
@@ -236,12 +271,12 @@
 
         <!-- ================================================== #/glosario -->
         <section class="view" data-view="glosario" id="vista-glosario" aria-labelledby="h-glos" hidden>
-          <div class="view-in" style="--w:860px">
+          <div class="view-in w-glosario">
             <p class="eyebrow">Palabras sencillas</p>
             <h1 id="h-glos">Glosario de términos del trámite</h1>
             <p class="lead">Si una palabra del Estado no se entiende, aquí la explico con un ejemplo de la vida diaria.</p>
-            <div class="card" style="margin-top:24px" data-hu="HU-023">
-              <div class="campo" style="margin:0">
+            <div class="card mt24" data-hu="HU-023">
+              <div class="campo m0">
                 <label for="glos-q">Buscar un término</label>
                 <input id="glos-q" type="search" placeholder="Por ejemplo: captcha, constancia, DNI electrónico" autocomplete="off" />
               </div>
@@ -252,7 +287,7 @@
 
         <!-- ================================================== #/historial -->
         <section class="view" data-view="historial" id="vista-historial" aria-labelledby="h-hist" hidden>
-          <div class="view-in" style="--w:820px">
+          <div class="view-in w-historial">
             <p class="eyebrow">Mis trámites</p>
             <h1 id="h-hist">Historial</h1>
             <p class="lead">Aquí ves lo que estás preparando y lo que ya dejaste listo. Todo se guarda solo en este equipo.</p>
@@ -267,36 +302,39 @@
 
         <!-- ===================================================== #/perfil -->
         <section class="view" data-view="perfil" id="vista-perfil" aria-labelledby="h-perfil" hidden>
-          <div class="view-in" style="--w:720px">
+          <div class="view-in w-perfil">
             <h1 id="h-perfil">Mi perfil</h1>
             <div class="card perfil-cab">
               <span class="avatar avatar-lg" id="avatar-perfil" aria-hidden="true"></span>
               <form id="form-perfil" class="perfil-form" novalidate>
-                <div class="campo" style="margin:0">
+                <div class="campo m0">
                   <label for="perfil-nombre">¿Cómo quieres que te llame?</label>
-                  <input id="perfil-nombre" name="nombre" type="text" maxlength="30" autocomplete="given-name" placeholder="Por ejemplo: Rosa" aria-describedby="perfil-ayuda" />
-                  <span class="hint" id="perfil-ayuda">Solo se usa para saludarte. No se envía a ningún sitio.</span>
+                  <input id="perfil-nombre" name="nombre" type="text" maxlength="40" autocomplete="given-name" placeholder="Por ejemplo: Rosa" aria-describedby="perfil-ayuda perfil-err" />
+                  <span class="hint" id="perfil-ayuda">De 2 a 40 letras. Solo se usa para saludarte; no se envía a ningún sitio.</span>
+                  <span class="error" id="perfil-err"></span>
                 </div>
                 <button class="btn btn-primary" type="submit"><svg aria-hidden="true"><use href="#i-save"/></svg>Guardar nombre</button>
               </form>
             </div>
-            <p class="muted" id="perfil-msg" role="status" aria-live="polite" style="margin:8px 4px 0;min-height:1.5em"></p>
+            <p class="muted perfil-msg" id="perfil-msg" role="status" aria-live="polite"></p>
 
-            <div class="card" style="margin-top:16px">
+            <div class="card mt16">
               <h2 class="h-card">Mis preferencias</h2>
               <dl class="prefs" id="perfil-prefs"></dl>
               <a class="btn btn-outline" href="#/ajustes"><svg aria-hidden="true"><use href="#i-sliders"/></svg>Cambiar en Ajustes</a>
             </div>
 
-            <div class="accesos" style="margin-top:16px">
+            <div class="accesos mt16">
               <a class="card acceso" href="#/historial"><span class="ico" aria-hidden="true"><svg><use href="#i-history"/></svg></span><span><b>Mi historial</b><small>Tus trámites en curso y preparados</small></span></a>
               <a class="card acceso" href="#/conexion"><span class="ico" aria-hidden="true"><svg><use href="#i-wifi"/></svg></span><span><b>Conexión</b><small>Mide tu señal y usa el modo ligero</small></span></a>
+              <a class="card acceso" href="#/ayuda"><span class="ico" aria-hidden="true"><svg><use href="#i-help"/></svg></span><span><b>Ayuda</b><small>Preguntas frecuentes sobre la voz y los trámites</small></span></a>
+              <a class="card acceso" href="#/opinion"><span class="ico" aria-hidden="true"><svg><use href="#i-message"/></svg></span><span><b>Envíanos tu opinión</b><small>Cuéntanos qué te costó o qué te gustó</small></span></a>
             </div>
 
-            <div class="card" style="margin-top:16px" data-hu="HU-016">
+            <div class="card mt16" data-hu="HU-016">
               <h2 class="h-card"><svg aria-hidden="true" class="h-ic"><use href="#i-shield"/></svg>Privacidad</h2>
-              <p style="margin:0 0 6px"><b>Tus datos se guardan solo en este equipo.</b></p>
-              <p class="muted">Tu nombre, tu avance y tu historial viven en este navegador. No se envían a ningún servidor y puedes borrarlos cuando quieras.</p>
+              <p class="mb6"><b>Tus datos se guardan solo en este equipo.</b></p>
+              <p class="muted">Tu nombre, tu avance y tu historial viven en este navegador. No se envían a ningún servidor y puedes borrarlos cuando quieras. <a href="#/privacidad">Lee cómo cuidamos tus datos</a>.</p>
               <button class="btn btn-danger" id="btn-borrar" type="button"><svg aria-hidden="true"><use href="#i-trash"/></svg>Borrar mis datos y mi historial</button>
             </div>
           </div>
@@ -304,8 +342,8 @@
 
         <!-- =================================================== #/ajustes · D09 -->
         <section class="view" data-view="ajustes" id="vista-ajustes" aria-labelledby="h-ajustes" hidden>
-          <div class="view-in" style="--w:640px">
-            <h1 id="h-ajustes">Ajustes de lectura</h1>
+          <div class="view-in w-ajustes">
+            <h1 id="h-ajustes">Ajustes</h1>
             <p class="lead">Haz que la página se lea y se escuche como te resulte más cómodo.</p>
             <div class="card" id="panel-ajustes">
               <div id="ajuste-texto-lab" class="muted">Tamaño del texto</div>
@@ -321,10 +359,16 @@
               </div>
               <label class="switch" data-hu="HU-047"><span>Modo simple<small>Una sola columna y letra más grande</small></span><input type="checkbox" id="sw-simple" /></label>
               <label class="switch"><span>Voz del asistente<small>Lee en voz alta cada pregunta</small></span><input type="checkbox" id="sw-voz" checked /></label>
+              <label class="switch" data-hu="HU-002"><span>Hablo despacio<small>Espero más silencio (hasta 6 segundos) antes de cortar la escucha</small></span><input type="checkbox" id="sw-despacio" /></label>
+              <div id="ajuste-vel-lab" class="muted">Velocidad de lectura de la voz</div>
+              <div class="seg" role="group" aria-labelledby="ajuste-vel-lab" data-hu="HU-002">
+                <button data-vel="lenta" aria-pressed="false">Lenta</button>
+                <button data-vel="normal" aria-pressed="true">Normal</button>
+              </div>
             </div>
-            <div class="card" id="card-voz" style="margin-top:16px" data-hu="HU-010">
+            <div class="card mt16" id="card-voz" data-hu="HU-010">
               <h2 class="h-card">Probar voz</h2>
-              <p class="muted" style="margin-top:0">Comprueba que el micrófono y la lectura en voz alta funcionan en este navegador.</p>
+              <p class="muted mt0">Comprueba que el micrófono y la lectura en voz alta funcionan en este navegador.</p>
               <div class="prueba-btns">
                 <button class="btn btn-primary" id="btn-probar-mic" type="button"><svg aria-hidden="true"><use href="#i-mic"/></svg><span id="btn-probar-mic-txt">Probar micrófono</span></button>
                 <button class="btn btn-outline" id="btn-probar-voz" type="button"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Probar cómo te hablo</button>
@@ -335,26 +379,249 @@
                 <button class="btn btn-outline" id="btn-escuchar-voz" type="button"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Escuchar esta voz</button>
                 <div id="voz-msg" role="status" aria-live="polite"></div>
               </div>
+              <div class="prueba-btns"><button class="btn btn-outline" id="btn-practica" type="button" data-hu="HU-001"><svg aria-hidden="true"><use href="#i-play"/></svg>Practicar mi voz</button></div>
               <div id="prueba-res" role="status" aria-live="polite"></div>
               <h3 class="h-mini">Compatibilidad de este navegador</h3>
               <ul class="compat" id="compat-voz"></ul>
             </div>
-            <div class="card" id="card-ia" style="margin-top:16px" data-hu="HU-030">
+            <div class="card mt16" id="card-ia" data-hu="HU-030">
               <h2 class="h-card">Asistente con IA</h2>
-              <p class="muted" style="margin-top:0">Si está conectado, entiende mejor lo que dices al elegir el trámite y responde tus dudas. Nunca recibe tus datos personales.</p>
-              <span class="chip" id="ia-estado" role="status"></span>
-              <div class="prueba-btns" style="margin-top:12px"><button class="btn btn-outline" id="btn-probar-ia" type="button"><svg aria-hidden="true"><use href="#i-sparkles"/></svg>Probar IA</button></div>
+              <label class="switch"><span>Usar IA<small>Si la apagas, solo uso el análisis de este equipo</small></span><input type="checkbox" id="sw-ia" /></label>
+              <div id="ia-explica"></div>
+              <span class="chip mt12" id="ia-estado" role="status"></span>
+              <div class="prueba-btns mt12"><button class="btn btn-outline" id="btn-probar-ia" type="button"><svg aria-hidden="true"><use href="#i-sparkles"/></svg>Probar IA</button></div>
               <div id="ia-res" role="status" aria-live="polite"></div>
+            </div>
+            <div class="card mt16" id="card-modo-prueba">
+              <h2 class="h-card">Modo prueba (para quien modera)</h2>
+              <p class="muted mt0">Para las sesiones de validación con personas. Con el modo activo, VozTrámite anota en este equipo cuánto tarda cada trámite, los errores, las ayudas que se usan, si se usó voz o teclado y si se llegó a la constancia. Al final ofrece el cuestionario SUS. Fuera de este modo no se registra nada.</p>
+              <label class="switch"><span>Modo prueba<small>Pide el código del participante y su segmento</small></span><input type="checkbox" id="sw-prueba" /></label>
+              <p class="muted" id="pr-info" role="status" aria-live="polite"></p>
+              <div class="prueba-btns">
+                <button class="btn btn-primary" id="btn-exp-csv" type="button"><svg aria-hidden="true"><use href="#i-save"/></svg>Exportar resultados</button>
+                <button class="btn btn-outline" id="btn-exp-json" type="button"><svg aria-hidden="true"><use href="#i-doc"/></svg>Exportar JSON</button>
+                <button class="btn btn-danger" id="btn-borrar-pruebas" type="button"><svg aria-hidden="true"><use href="#i-trash"/></svg>Borrar resultados</button>
+              </div>
+              <p class="muted nota-cap" id="pr-n"></p>
             </div>
             <p class="muted creditos">Tipografía Instrument Sans (SIL OFL 1.1). Tus datos se guardan solo en tu navegador.</p>
           </div>
         </section>
+
+        <!-- ===================================================== #/ayuda -->
+        <section class="view" data-view="ayuda" id="vista-ayuda" aria-labelledby="h-ayuda" hidden>
+          <div class="view-in w-ayuda">
+            <p class="eyebrow">Ayuda</p>
+            <h1 id="h-ayuda">Preguntas frecuentes</h1>
+            <p class="lead">Respuestas cortas sobre cómo usar VozTrámite y sobre cada trámite. Si no encuentras lo que buscas, cuéntanoslo.</p>
+            <div class="card mt16">
+              <div class="campo m0">
+                <label for="ayuda-q">Buscar una pregunta</label>
+                <input id="ayuda-q" type="search" placeholder="Por ejemplo: voz, costo, señal" autocomplete="off" />
+              </div>
+              <p class="muted nota-cap" id="ayuda-n" role="status" aria-live="polite"></p>
+            </div>
+            <div id="ayuda-lista"></div>
+            <div class="accesos mt24">
+              <a class="card acceso" href="#/glosario"><span class="ico" aria-hidden="true"><svg><use href="#i-book-open"/></svg></span><span><b>Glosario</b><small>Palabras del Estado, con ejemplos</small></span></a>
+              <a class="card acceso" href="#/opinion"><span class="ico" aria-hidden="true"><svg><use href="#i-message"/></svg></span><span><b>Envíanos tu opinión</b><small>¿Algo no quedó claro? Cuéntanos</small></span></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================= #/privacidad -->
+        <section class="view" data-view="privacidad" id="vista-privacidad" aria-labelledby="h-priv" hidden>
+          <div class="view-in w-texto" data-hu="HU-016">
+            <p class="eyebrow">Tus datos</p>
+            <h1 id="h-priv">Privacidad</h1>
+            <p class="lead">VozTrámite no tiene cuentas ni servidor propio. Lo que ves aquí es todo lo que guarda y lo que sale de tu equipo.</p>
+
+            <div class="card mt16">
+              <h2 class="h-card"><svg aria-hidden="true" class="h-ic"><use href="#i-save"/></svg>Qué se guarda en este equipo</h2>
+              <p class="muted mt0">Solo en tu navegador. No se envía a ningún sitio.</p>
+              <ul class="lista-txt">
+                <li><b>Tu nombre</b>, si lo escribes en Perfil, para saludarte.</li>
+                <li><b>Tu historial</b>: los trámites que preparaste, con su código y los datos de la constancia.</li>
+                <li><b>Tu avance</b> del trámite que estás haciendo.</li>
+                <li><b>Tus preferencias</b>: tamaño del texto, contraste, modo simple, modo ligero, voz del asistente y uso de la IA.</li>
+                <li><b>Tus opiniones</b> de «Envíanos tu opinión» y tus votos «¿Te sirvió?».</li>
+                <li><b>Datos del modo prueba</b>, solo si quien modera una sesión lo activa: código del participante, tiempos, errores y respuestas del cuestionario.</li>
+              </ul>
+            </div>
+
+            <div class="card mt16">
+              <h2 class="h-card"><svg aria-hidden="true" class="h-ic"><use href="#i-eye-off"/></svg>Qué NO se guarda</h2>
+              <ul class="lista-txt">
+                <li><b>Tu voz</b>: no se graba audio. Chrome y Edge envían lo que dices a su servicio de reconocimiento para convertirlo en texto; VozTrámite no lo guarda.</li>
+                <li><b>Claves, contraseñas ni tarjetas</b>: VozTrámite nunca te las pide.</li>
+                <li><b>Tus datos personales en un servidor</b>: no hay cuentas ni base de datos de VozTrámite.</li>
+              </ul>
+            </div>
+
+            <div class="card mt16" id="priv-ia">
+              <h2 class="h-card"><svg aria-hidden="true" class="h-ic"><use href="#i-sparkles"/></svg>Qué recibe la IA y cuándo</h2>
+              <p class="mt0">La IA es opcional. Recibe solo dos cosas:</p>
+              <ul class="lista-txt">
+                <li>Lo que dices o escribes al <b>elegir el trámite</b>.</li>
+                <li>Las preguntas libres de <b>«Tengo una duda»</b>.</li>
+              </ul>
+              <p><b>Nunca</b> recibe lo que respondes en Identidad, Datos o Confirmación, ni lo que está guardado en tu equipo. Una duda que parece traer datos personales (6 o más dígitos o «@») no sale de tu equipo. La IA puede equivocarse: confirma costos y requisitos en gob.pe.</p>
+              <p class="mb6"><b>Puedes apagarla</b> cuando quieras. Sin IA, VozTrámite usa solo el análisis que hace tu equipo y no hace llamadas a la red.</p>
+              <a class="btn btn-outline" href="#/ajustes"><svg aria-hidden="true"><use href="#i-sliders"/></svg>Apagar la IA en Ajustes</a>
+            </div>
+
+            <div class="card mt16">
+              <h2 class="h-card"><svg aria-hidden="true" class="h-ic"><use href="#i-trash"/></svg>Borrar mis datos</h2>
+              <p class="muted mt0">Borra tu nombre, tu avance, tus preferencias, tu historial y tus opiniones de este equipo. No se puede deshacer. Los resultados del modo prueba se borran aparte, en Ajustes.</p>
+              <button class="btn btn-danger" id="btn-borrar-priv" type="button"><svg aria-hidden="true"><use href="#i-trash"/></svg>Borrar mis datos</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================== #/accesibilidad -->
+        <section class="view" data-view="accesibilidad" id="vista-accesibilidad" aria-labelledby="h-acc" hidden>
+          <div class="view-in w-texto">
+            <p class="eyebrow">Para todas las personas</p>
+            <h1 id="h-acc">Declaración de accesibilidad</h1>
+            <p class="lead">VozTrámite busca cumplir las pautas WCAG 2.1 nivel AA. Esta lista dice qué se cumple y cómo comprobarlo. No es una certificación.</p>
+
+            <div class="card mt16">
+              <h2 class="h-card">Criterios WCAG 2.1 (A y AA)</h2>
+              <ul class="crit-list">
+                <li><b>1.1.1 Contenido no textual (A)</b><span>Todas las imágenes llevan texto alternativo. Los íconos son decorativos y se ocultan a los lectores de pantalla. Prueba PA-32.</span></li>
+                <li><b>1.3.1 Información y relaciones (A)</b><span>Los encabezados siguen el orden h1, h2, h3. Cada campo tiene su etiqueta y los grupos usan fieldset y legend.</span></li>
+                <li><b>1.4.1 Uso del color (A)</b><span>Cada estado combina ícono, texto y color. Nunca solo color.</span></li>
+                <li><b>1.4.3 Contraste mínimo (AA)</b><span>Texto principal 18.72:1 sobre blanco, gris de texto 7.60:1 y blanco sobre cobalto 7.81:1. En Ajustes hay contraste alto.</span></li>
+                <li><b>1.4.4 Cambio de tamaño del texto (AA)</b><span>En Ajustes eliges texto Normal, Grande o Muy grande. El zoom del navegador no rompe el diseño.</span></li>
+                <li><b>1.4.10 Reflow (AA)</b><span>Sin desplazamiento horizontal desde 360 px de ancho. Prueba PA-34.</span></li>
+                <li><b>1.4.11 Contraste no textual (AA)</b><span>Los bordes de campos, opciones e interruptores tienen al menos 3:1 (4.43:1 sobre blanco).</span></li>
+                <li><b>2.1.1 Teclado (A)</b><span>Todo se puede hacer con el teclado. La voz siempre tiene la alternativa de escribir.</span></li>
+                <li><b>2.4.1 Saltar bloques (A)</b><span>El enlace «Ir al asistente» es lo primero que recibe el foco. Prueba PA-33.</span></li>
+                <li><b>2.4.2 Titulado de páginas (A)</b><span>El título de la página cambia en cada vista. Prueba PA-35.</span></li>
+                <li><b>2.4.3 Orden del foco (A)</b><span>Al cambiar de vista, el foco pasa al encabezado de esa vista.</span></li>
+                <li><b>2.4.7 Foco visible (AA)</b><span>El elemento enfocado tiene un contorno cobalto de 3 px.</span></li>
+                <li><b>3.1.1 Idioma de la página (A)</b><span>La página declara <code>lang="es"</code>.</span></li>
+                <li><b>3.3.1 y 3.3.2 Errores y etiquetas (A)</b><span>Los formularios dicen con texto qué falló, marcan el campo con <code>aria-invalid</code>, lo enlazan con <code>aria-describedby</code> y llevan el foco a él.</span></li>
+                <li><b>4.1.3 Mensajes de estado (AA)</b><span>Los avisos que no bloquean usan <code>role="status"</code>. <code>role="alert"</code> queda para errores graves.</span></li>
+              </ul>
+            </div>
+
+            <div class="card mt16">
+              <h2 class="h-card">Apoyos adicionales</h2>
+              <p class="muted mt0">Van más allá del nivel AA.</p>
+              <ul class="crit-list">
+                <li><b>Objetivos táctiles de 48 px</b><span>Botones y enlaces miden al menos 48 px; Hablar, 64 px (WCAG 2.5.5, nivel AAA). Prueba PA-31.</span></li>
+                <li><b>Reducción de movimiento</b><span>Con <code>prefers-reduced-motion</code> o con el modo ligero se apagan las animaciones (WCAG 2.3.3, nivel AAA).</span></li>
+                <li><b>Lectura en voz alta</b><span>El asistente lee cada pregunta y cada dato. Con «Repetir» la escuchas otra vez.</span></li>
+                <li><b>Modo simple</b><span>Una sola columna y letra más grande, sin paneles a los lados.</span></li>
+              </ul>
+            </div>
+
+            <div class="card mt16">
+              <h2 class="h-card">Limitaciones conocidas</h2>
+              <p class="mt0">El reconocimiento de voz depende de tu navegador y de internet (funciona en Chrome y Edge). La lectura en voz alta usa las voces de tu sistema. Las pruebas automáticas no reemplazan una revisión con personas que usan lector de pantalla.</p>
+              <p class="mb6"><b>¿Encontraste un problema de accesibilidad?</b> Cuéntanoslo en «Envíanos tu opinión».</p>
+              <a class="btn btn-primary" href="#/opinion"><svg aria-hidden="true"><use href="#i-message"/></svg>Reportar un problema</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================================================== #/acerca -->
+        <section class="view" data-view="acerca" id="vista-acerca" aria-labelledby="h-acerca" hidden>
+          <div class="view-in w-texto">
+            <p class="eyebrow">VozTrámite</p>
+            <h1 id="h-acerca">Acerca de VozTrámite</h1>
+            <p class="lead">Un asistente que te ayuda a preparar trámites del Estado peruano hablando o escribiendo, un paso a la vez y con palabras sencillas.</p>
+
+            <div class="card mt16">
+              <h2 class="h-card">Qué no hace</h2>
+              <ul class="lista-txt">
+                <li><b>No presenta tu trámite.</b> Tú decides dónde y cuándo presentarlo.</li>
+                <li><b>No reemplaza a la entidad</b> (RENIEC, SUNAT, MTC, Policía o Poder Judicial).</li>
+                <li><b>No es un servicio oficial del Estado</b> y no cobra nada.</li>
+                <li>La constancia que genera es <b>solo de orientación</b>.</li>
+              </ul>
+            </div>
+
+            <div class="card mt16">
+              <h2 class="h-card">Cómo funciona</h2>
+              <ol class="lista-txt">
+                <li><b>Elige tu trámite</b>, con tus palabras o de la lista.</li>
+                <li><b>Responde</b> unas preguntas sencillas, una a la vez, con la voz o con el teclado.</li>
+                <li><b>Recibe tu constancia</b> con un código y lo que debes hacer después.</li>
+              </ol>
+            </div>
+
+            <div class="card mt16">
+              <h2 class="h-card">El proyecto</h2>
+              <p class="mt0"><b>Proyecto académico · UPC · HCI for UX Design · Grupo 1</b></p>
+              <ul class="lista-txt">
+                <li>Equipo: Grupo 1</li>
+                <!-- TODO: agregar integrantes -->
+              </ul>
+              <p class="muted mb6">Versión 1.1.2 · 29 de noviembre de 2026</p>
+              <p class="muted m0">Tipografía Instrument Sans (SIL OFL 1.1).</p>
+            </div>
+
+            <div class="accesos mt24">
+              <a class="card acceso" href="#/ayuda"><span class="ico" aria-hidden="true"><svg><use href="#i-help"/></svg></span><span><b>Ayuda</b><small>Preguntas frecuentes</small></span></a>
+              <a class="card acceso" href="#/privacidad"><span class="ico" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><span><b>Privacidad</b><small>Qué se guarda y qué no</small></span></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================================================== #/opinion -->
+        <section class="view" data-view="opinion" id="vista-opinion" aria-labelledby="h-opinion" hidden>
+          <div class="view-in w-ajustes">
+            <p class="eyebrow">Tu voz cuenta</p>
+            <h1 id="h-opinion">Envíanos tu opinión</h1>
+            <p class="lead">Cuéntanos qué te costó, qué no entendiste o qué te gustó. No escribas tu DNI ni tu celular.</p>
+            <div class="alerta mt16" data-hu="HU-016">
+              <svg aria-hidden="true"><use href="#i-lock"/></svg>
+              <div><b class="t">Se guarda solo en este equipo</b>Tu opinión no se envía a ningún sitio. Quien modera la prueba la puede exportar desde Ajustes.</div>
+            </div>
+            <form class="card mt16" id="form-opinion" novalidate>
+              <div class="campo m0">
+                <label for="op-que">¿Qué estabas haciendo? <span class="muted">(opcional)</span></label>
+                <select id="op-que" name="que"></select>
+              </div>
+              <div class="campo">
+                <label for="op-texto">¿Qué pasó?</label>
+                <textarea id="op-texto" name="texto" rows="5" maxlength="500" required aria-required="true" aria-describedby="op-ayuda op-err"></textarea>
+                <span class="hint" id="op-ayuda">Entre 10 y 500 caracteres. <span id="op-cuenta">0 de 500</span></span>
+                <span class="error" id="op-err" role="status"></span>
+              </div>
+              <fieldset class="escala" id="op-fs" aria-describedby="op-dif-ayuda">
+                <legend>¿Qué tan difícil fue? <span class="muted">(opcional)</span></legend>
+                <div class="escala-op">
+                  <label><input type="radio" name="dificultad" value="1" /><span class="n">1</span><span class="t">Muy fácil</span></label>
+                  <label><input type="radio" name="dificultad" value="2" /><span class="n">2</span><span class="t">Fácil</span></label>
+                  <label><input type="radio" name="dificultad" value="3" /><span class="n">3</span><span class="t">Más o menos</span></label>
+                  <label><input type="radio" name="dificultad" value="4" /><span class="n">4</span><span class="t">Difícil</span></label>
+                  <label><input type="radio" name="dificultad" value="5" /><span class="n">5</span><span class="t">Muy difícil</span></label>
+                </div>
+                <span class="hint" id="op-dif-ayuda">1 es muy fácil y 5 es muy difícil.</span>
+              </fieldset>
+              <button class="btn btn-primary mt16" type="submit"><svg aria-hidden="true"><use href="#i-save"/></svg>Guardar mi opinión</button>
+              <div class="op-gracias" id="op-gracias" role="status" aria-live="polite" tabindex="-1"></div>
+            </form>
+          </div>
+        </section>
       </main>
 
-      <!-- Aviso accesible al final de cada vista (tablet y móvil; en desktop vive en la barra lateral) -->
-      <footer class="view-foot">
-        <p class="proyecto">Tus datos se guardan solo en tu navegador. La constancia es solo de orientación.</p>
-        <p class="proyecto">Proyecto académico · UPC · HCI for UX Design · Grupo 1</p>
+      <!-- Pie global (un solo contentinfo): enlaces internos y línea del proyecto -->
+      <footer class="pie" id="pie">
+        <nav aria-label="Pie de página">
+          <ul class="pie-links">
+            <li><a href="#/ayuda" data-nav="ayuda">Ayuda</a></li>
+            <li><a href="#/privacidad" data-nav="privacidad">Privacidad</a></li>
+            <li><a href="#/accesibilidad" data-nav="accesibilidad">Accesibilidad</a></li>
+            <li><a href="#/acerca" data-nav="acerca">Acerca de</a></li>
+            <li><a href="#/opinion" data-nav="opinion">Envíanos tu opinión</a></li>
+          </ul>
+        </nav>
+        <p class="pie-txt">Tus datos se guardan solo en tu navegador. La constancia es solo de orientación.</p>
+        <p class="pie-txt">Proyecto académico · UPC · HCI for UX Design · Grupo 1</p>
       </footer>
     </div>
   </div>
@@ -363,7 +630,7 @@
     <div class="dlg-in">
       <h2 id="dlg-resumen-t">Resumen de tu solicitud</h2>
       <dl class="dlg-dl" id="dlg-resumen-dl"></dl>
-      <p class="muted" id="dlg-resumen-nota" style="font-size:var(--fs-cap)"></p>
+      <p class="muted nota-cap" id="dlg-resumen-nota"></p>
       <div class="dlg-acc">
         <button class="btn btn-outline" id="dlg-resumen-oir" type="button"><svg aria-hidden="true"><use href="#i-speaker"/></svg>Escuchar resumen</button>
         <button class="btn btn-primary" id="dlg-resumen-cerrar" type="button">Cerrar</button>
@@ -374,7 +641,7 @@
   <dialog class="dlg" id="dlg-borrar" aria-labelledby="dlg-borrar-t" aria-describedby="dlg-borrar-d">
     <div class="dlg-in">
       <h2 id="dlg-borrar-t">¿Borrar tus datos y tu historial?</h2>
-      <p id="dlg-borrar-d">Se borrarán tu nombre, tu avance, tus ajustes y los trámites preparados de este equipo. No se puede deshacer.</p>
+      <p id="dlg-borrar-d">Se borrarán tu nombre, tu avance, tus ajustes, tus opiniones y los trámites preparados de este equipo. No se puede deshacer.</p>
       <div class="dlg-acc">
         <button class="btn btn-outline" id="dlg-borrar-no" type="button" autofocus>Cancelar</button>
         <button class="btn btn-danger" id="dlg-borrar-si" type="button"><svg aria-hidden="true"><use href="#i-trash"/></svg>Sí, borrar todo</button>
@@ -382,12 +649,100 @@
     </div>
   </dialog>
 
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-  <div class="sr-only" id="live" aria-live="assertive" role="alert"></div>
+  <dialog class="dlg" id="dlg-inicio" aria-labelledby="dlg-inicio-t" data-hu="HU-001">
+    <div class="dlg-in">
+      <h2 id="dlg-inicio-t">Antes de empezar</h2>
+      <ul class="side-list" data-hu="HU-016">
+        <li><svg aria-hidden="true"><use href="#i-mic"/></svg><span>Uso el micrófono solo cuando tocas <b>Hablar</b>. No guardo ningún audio.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-save"/></svg><span>Tu avance y tus respuestas se guardan solo en este equipo. Puedes borrarlos en Perfil.</span></li>
+        <li><svg aria-hidden="true"><use href="#i-doc"/></svg><span>Yo preparo tu solicitud; tú decides dónde presentarla.</span></li>
+      </ul>
+      <section class="prac" aria-labelledby="prac-t">
+        <h3 id="prac-t">Practica cómo hablarme <small>(opcional · 15 segundos)</small></h3>
+        <p class="muted m0">Toca «Practicar ahora» y di tu nombre. Nada de lo que digas se guarda. Si no quieres, toca «Omitir la práctica».</p>
+        <div class="prac-ind" id="prac-ind" aria-hidden="true"><svg><use href="#i-mic"/></svg></div>
+        <div id="prac-res" role="status" aria-live="polite"></div>
+        <div class="acciones-fila">
+          <button class="btn btn-primary" id="prac-ir" type="button"><svg aria-hidden="true"><use href="#i-mic"/></svg><span>Practicar ahora</span></button>
+          <button class="btn btn-outline" id="prac-omitir" type="button">Omitir la práctica</button>
+        </div>
+      </section>
+      <div class="dlg-acc"><button class="btn btn-primary" id="dlg-inicio-ok" type="button">Entendido, empezar mi trámite</button></div>
+    </div>
+  </dialog>
 
-  <script src="../js/data.js"></script>
-  <script src="../js/config.js"></script>
-  <script src="../js/assistant.js"></script>
-  <script src="../js/main.js"></script>
+  <dialog class="dlg" id="dlg-reiniciar" aria-labelledby="dlg-reiniciar-t" aria-describedby="dlg-reiniciar-d">
+    <div class="dlg-in">
+      <h2 id="dlg-reiniciar-t">¿Empezar otro trámite?</h2>
+      <p id="dlg-reiniciar-d">Se borrará lo que llevas en este trámite. Si te arrepientes, tendrás 8 segundos para deshacerlo.</p>
+      <div class="dlg-acc">
+        <button class="btn btn-outline" id="dlg-reiniciar-no" type="button" autofocus>Cancelar</button>
+        <button class="btn btn-primary" id="dlg-reiniciar-si" type="button"><svg aria-hidden="true"><use href="#i-repeat"/></svg>Sí, empezar otro</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dlg" id="dlg-prueba" aria-labelledby="dlg-prueba-t" aria-describedby="dlg-prueba-d">
+    <form class="dlg-in" id="form-prueba" method="dialog" novalidate>
+      <h2 id="dlg-prueba-t">Modo prueba</h2>
+      <p id="dlg-prueba-d" class="muted mt0">Para quien modera la sesión. Anota el código y el segmento de la persona que va a probar VozTrámite.</p>
+      <div class="campo">
+        <label for="pr-cod">Código del participante</label>
+        <input id="pr-cod" name="cod" type="text" maxlength="6" autocomplete="off" placeholder="P-01" aria-describedby="pr-cod-ayuda pr-cod-err" />
+        <span class="hint" id="pr-cod-ayuda">Por ejemplo: P-01, P-02, P-03.</span>
+        <span class="error" id="pr-cod-err" role="status"></span>
+      </div>
+      <div class="campo">
+        <label for="pr-seg">Segmento</label>
+        <select id="pr-seg" name="seg" aria-describedby="pr-seg-err"></select>
+        <span class="error" id="pr-seg-err" role="status"></span>
+      </div>
+      <div class="dlg-acc">
+        <button class="btn btn-outline" id="pr-cancelar" type="button">Cancelar</button>
+        <button class="btn btn-primary" id="pr-empezar" type="submit">Empezar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dlg" id="dlg-sus" aria-labelledby="sus-q" aria-describedby="sus-prog">
+    <div class="dlg-in">
+      <p class="eyebrow m0" id="sus-prog"></p>
+      <form id="form-sus" novalidate>
+        <fieldset class="escala" id="sus-fs">
+          <legend id="sus-q" class="sus-q"></legend>
+          <div class="escala-op" id="sus-op"></div>
+          <p class="hint nota-cap">1 es «Totalmente en desacuerdo» y 5 es «Totalmente de acuerdo».</p>
+        </fieldset>
+        <p class="error" id="sus-err" role="status"></p>
+        <div class="dlg-acc">
+          <button class="btn btn-ghost" id="sus-cerrar" type="button">Ahora no</button>
+          <button class="btn btn-outline" id="sus-atras" type="button">Atrás</button>
+          <button class="btn btn-primary" id="sus-sig" type="submit">Siguiente</button>
+        </div>
+      </form>
+      <div id="sus-res" hidden>
+        <h2 id="sus-res-t" tabindex="-1">Tu puntaje SUS</h2>
+        <p class="sus-puntaje" id="sus-puntaje"></p>
+        <p id="sus-interp" role="status"></p>
+        <div class="dlg-acc"><button class="btn btn-primary" id="sus-fin" type="button">Cerrar</button></div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dlg" id="dlg-borrar-pruebas" aria-labelledby="dlg-bp-t" aria-describedby="dlg-bp-d">
+    <div class="dlg-in">
+      <h2 id="dlg-bp-t">¿Borrar los resultados del modo prueba?</h2>
+      <p id="dlg-bp-d">Se borrarán todas las sesiones guardadas en este equipo. Si no las exportaste, se pierden. No se puede deshacer.</p>
+      <div class="dlg-acc">
+        <button class="btn btn-outline" id="dlg-bp-no" type="button" autofocus>Cancelar</button>
+        <button class="btn btn-danger" id="dlg-bp-si" type="button"><svg aria-hidden="true"><use href="#i-trash"/></svg>Sí, borrar resultados</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="sr-only" id="live" aria-live="polite" role="status"></div>
+
+  <script src="../js/main.js?v=1.1.2"></script>
 </body>
 </html>

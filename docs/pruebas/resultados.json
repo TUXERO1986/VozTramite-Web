@@ -1,0 +1,1468 @@
+{
+ "version": "1.1",
+ "url": "http://localhost:8123/pages/index.html",
+ "total": 146,
+ "cumplen": 146,
+ "filas": [
+  {
+   "id": "PA-01",
+   "hu": "HU-001",
+   "criterio": "CA-01 · Al primer uso se ofrece una práctica opcional de 15 s (por ejemplo, «Di tu nombre») con un indicador grande de que el asistente escucha.",
+   "accion": "Primer uso: abrir «Mi trámite» sin haber practicado y tocar «Practicar ahora»",
+   "esperado": "Aparece «Antes de empezar» con la práctica opcional de 15 s («di tu nombre») y un indicador grande de que escucha con cuenta regresiva",
+   "obtenido": "diálogo=True, opcional (15 segundos / Omitir)=True, indicador activo=True (88 px), texto='Te escucho… di tu nombre Quedan 15 segundos.'",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-02",
+   "hu": "HU-001",
+   "criterio": "CA-02 · La práctica se puede omitir o repetir; nada de lo dicho en ella se guarda.",
+   "accion": "Practicar una vez, repetir, y en otro equipo omitir; luego buscar lo dicho en localStorage y recargar",
+   "esperado": "Se puede repetir y omitir; lo dicho («Ana») no aparece en localStorage y la práctica no vuelve a ofrecerse",
+   "obtenido": "entendió=True, rótulo='Repetir la práctica', repetida=True, «Ana» fuera de localStorage=True, omitir cierra y no usa el micrófono=True, no vuelve al recargar=True",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-03",
+   "hu": "HU-001",
+   "criterio": "CA-03 · Al terminar, el asistente confirma en voz alta que el micrófono funciona o explica cómo activarlo, y ofrece el teclado.",
+   "accion": "Practicar con micrófono que funciona y con permiso bloqueado",
+   "esperado": "Con micrófono: lo dice en voz alta y confirma. Sin permiso: explica cómo activarlo, lo dice en voz alta y ofrece el teclado",
+   "obtenido": "confirma en voz alta=True, sin permiso explica y habla=True, «Usar el teclado» abre el campo=True",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-04",
+   "hu": "HU-001",
+   "criterio": "ES-01 · Práctica aceptada: Dado la persona abre VozTrámite por primera vez cuando acepta la práctica y dice su nombre entonces el asistente muestra lo que entendió y confirma que puede empezar.",
+   "accion": "Primer uso: aceptar la práctica y decir «Lucía»",
+   "esperado": "El asistente muestra lo que entendió (Lucía) y confirma que puede empezar",
+   "obtenido": "'Te escuché bien\nEntendí: «Lucía». Tu micrófono funciona. Ya puedes empezar.', puede empezar=True",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-05",
+   "hu": "HU-001",
+   "criterio": "ES-02 · Sin permiso de micrófono: Dado el navegador no tiene permiso de micrófono cuando la persona intenta la práctica entonces el asistente explica cómo activarlo y ofrece continuar con el teclado.",
+   "accion": "Primer uso sin permiso de micrófono: tocar «Practicar ahora»",
+   "esperado": "Explica cómo activarlo (candado → Permitir) y ofrece continuar con el teclado",
+   "obtenido": "'El micrófono está bloqueado Causa: no diste permiso al micrófono. Toca el ícono del candado junto a la dirección, elige '",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-06",
+   "hu": "HU-001",
+   "criterio": "CA-01 · Al primer uso se ofrece una práctica opcional de 15 s (por ejemplo, «Di tu nombre») con un indicador grande de que el asistente escucha.",
+   "accion": "Complementaria · M6 «Antes de empezar»: aviso de datos y micrófono al inicio, descartable (HE-14)",
+   "esperado": "El primer uso muestra qué se guarda y dónde antes de pedir nada; al cerrarlo no vuelve",
+   "obtenido": "visible sin desplazar=True, no vuelve=True",
+   "estado": "Cumple",
+   "nota": "Automática"
+  },
+  {
+   "id": "PA-07",
+   "hu": "HU-002",
+   "criterio": "CA-01 · Existe un modo «Hablo despacio» que amplía el silencio permitido antes de cortar la escucha.",
+   "accion": "En Ajustes activar «Hablo despacio» y dictar; luego apagarlo y dictar",
+   "esperado": "Con el modo: reconocimiento continuo y silencio de 6 s antes de cortar (sin él: continuo apagado); el control también está en la pregunta de fecha",
+   "obtenido": "interruptor en Ajustes=True, botón en la fecha activo=True, continuo con el modo=True, sin el modo=False",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-08",
+   "hu": "HU-002",
+   "criterio": "CA-02 · La fecha se puede dictar en tres partes (día, mes y año) y cada parte se confirma.",
+   "accion": "Pregunta de fecha: «Decir la fecha por partes» y decir «quince», «sí», «mayo», «sí», «mil novecientos sesenta», «sí»",
+   "esperado": "Cada parte se confirma («Entendí…, ¿es correcto?») y al final la fecha queda 1960-05-15",
+   "obtenido": "fecha={'valor': '1960-05-15', 'leido': '15 de mayo de 1960'}, pasa a la agencia=True []",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-09",
+   "hu": "HU-002",
+   "criterio": "CA-03 · Si la fecha no se entiende dos veces, se ofrece elegirla con controles grandes.",
+   "accion": "Decir dos veces algo que no es una fecha y usar el selector",
+   "esperado": "Aparece un selector con tres listas grandes (≥ 56 px); elegir 15/mayo/1960 guarda la fecha",
+   "obtenido": "tras 1 fallo no hay selector=True, alturas=[56, 56, 56], fecha guardada=1960-05-15",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-10",
+   "hu": "HU-002",
+   "criterio": "ES-01 · Pausa larga tolerada: Dado el modo «Hablo despacio» activo cuando la persona hace una pausa de 3 s al dictar entonces el asistente sigue escuchando.",
+   "accion": "Con «Hablo despacio», dictar «quince» y hacer una pausa de 3 s antes de «de mayo de mil novecientos sesenta»",
+   "esperado": "El asistente sigue escuchando durante la pausa (no corta) y entiende la fecha completa",
+   "obtenido": "cortes durante la pausa=0, en pantalla='quince de mayo de mil novecientos sesenta', fecha=1960-05-15",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-11",
+   "hu": "HU-002",
+   "criterio": "ES-02 · Fecha dictada por partes: Dado la persona dicta solo el día cuando el asistente lo confirma entonces pregunta el mes y luego el año.",
+   "accion": "Dictar por partes solo el día, confirmarlo y luego el mes",
+   "esperado": "Tras confirmar el día pregunta el mes («Ahora el mes») y tras confirmarlo, el año («Ahora el año»)",
+   "obtenido": "pregunta el mes=True, luego el año=True, resumen='Día: 15 · Mes: mayo · Año: —'",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-12",
+   "hu": "HU-002",
+   "criterio": "CA-02 · La fecha se puede dictar en tres partes (día, mes y año) y cada parte se confirma.",
+   "accion": "Complementaria · HE-11: fechas imposibles por partes (30 de febrero)",
+   "esperado": "El mensaje dice que el día no existe y vuelve a pedir el día",
+   "obtenido": "Paso completado: Identidad  DATO 1 DE 3  ¿Cuál es tu fecha de nacimiento?  Primero el día. Dime solo el número, por ejemplo «quince».  ¿Por ",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-13",
+   "hu": "HU-003",
+   "criterio": "CA-01 · Antes de la primera pregunta se informa que es una verificación simulada, que hay 2 intentos y que no se bloquea ninguna cuenta real.",
+   "accion": "Entrar a Identidad (antes de la primera pregunta)",
+   "esperado": "Aviso permanente: verificación simulada, por qué, datos ficticios (Rosa, Cusco), 2 intentos y que no se bloquea ninguna cuenta real",
+   "obtenido": "Esto es una demostración: la verificación es simulada VozTrámite no está conectado a RENIEC ni a ninguna entidad, así que no puede comprobar tus datos",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-14",
+   "hu": "HU-003",
+   "criterio": "CA-02 · Cada pregunta muestra un ejemplo de respuesta y la opción visible de responder escribiendo.",
+   "accion": "Entrar a la primera pregunta sin tocar «Teclado»",
+   "esperado": "Muestra «Ejemplo de respuesta» y el campo para escribir visible (sin tocar Teclado)",
+   "obtenido": "ejemplo y campo visibles; estado.teclado=false",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-15",
+   "hu": "HU-003",
+   "criterio": "CA-03 · Tras un error se da una pista progresiva antes de ofrecer la alternativa.",
+   "accion": "Responder mal una vez; mal otra vez; tocar «Ver la pista»",
+   "esperado": "Tras el primer error: «Pista 1» y sin alternativas; tras el segundo: alternativas; «Ver la pista» muestra «Pista 2» fija (no un aviso temporal)",
+   "obtenido": "pista 1=True, alternativas solo tras el 2.º error=True, pista 2 fija=True, sin toast=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-16",
+   "hu": "HU-003",
+   "criterio": "ES-01 · Aviso antes de la primera pregunta: Dado la persona entra al paso de identidad cuando se muestra la primera pregunta entonces ya vio el aviso de simulación y de intentos.",
+   "accion": "Entrar a Identidad, leer el aviso y tocar «Entendido, empezar»",
+   "esperado": "La primera pregunta aparece solo después del aviso y repite que es una demostración con datos ficticios",
+   "obtenido": "aviso antes=True, recordatorio en la pregunta=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-17",
+   "hu": "HU-003",
+   "criterio": "ES-02 · Pista tras el primer error: Dado un primer error cuando la persona vuelve a intentarlo entonces recibe una pista antes de la alternativa.",
+   "accion": "Primer error y volver a intentar",
+   "esperado": "Recibe «Pista 1» antes de que aparezca la alternativa («Intentar otra vez», «Salir y guardar»)",
+   "obtenido": "1.er error: pista=True; alternativa=False; 2.º error: alternativa=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-18",
+   "hu": "HU-006",
+   "criterio": "CA-01 · Cada pantalla o pregunta debe contar con un botón de reproducción de audio (\"Escuchar instrucción\").",
+   "accion": "Recorrer los 6 pasos y tocar «Repetir» en cada uno",
+   "esperado": "Cada pantalla tiene el botón de audio y cada toque lee la instrucción (speechSynthesis)",
+   "obtenido": "botón de audio en los 6 pasos",
+   "estado": "Cumple",
+   "nota": "Automática; la síntesis de voz se reemplaza por un registro de lo que se pediría decir"
+  },
+  {
+   "id": "PA-19",
+   "hu": "HU-006",
+   "criterio": "CA-02 · La locución debe ser clara, en un tono pausado y utilizando un lenguaje cotidiano sin tecnicismos complejos.",
+   "accion": "Medir la velocidad de la voz y las frases que se leen en el recorrido",
+   "esperado": "Velocidad pausada (≤ 0.95), frases de menos de 18 palabras y sin tecnicismos",
+   "obtenido": "4 lecturas, velocidad máx=0.9200000166893005, 9.9 palabras por frase",
+   "estado": "Cumple",
+   "nota": "Automática; se lee el registro de la síntesis de voz"
+  },
+  {
+   "id": "PA-20",
+   "hu": "HU-006",
+   "criterio": "CA-03 · El usuario debe poder pausar, repetir o detener el audio en cualquier momento mediante controles accesibles.",
+   "accion": "Tocar «Repetir» con un audio largo, luego tocar «Detener»",
+   "esperado": "El mismo botón cambia a «Detener» mientras suena y corta el audio (speechSynthesis.cancel)",
+   "obtenido": "mientras suena='Detener', cancelaciones 1→2, después='Repetir'",
+   "estado": "Cumple",
+   "nota": "Automática; el audio falso nunca termina solo para poder detenerlo"
+  },
+  {
+   "id": "PA-21",
+   "hu": "HU-008",
+   "criterio": "CA-01 · Al abrir la aplicación, el sistema debe realizar una prueba rápida de latencia y velocidad de red en segundo plano.",
+   "accion": "Abrir la app y esperar sin tocar nada; ver la petición de prueba y #/conexion",
+   "esperado": "La app mide en segundo plano (pide una imagen pequeña) y deja el resultado en Conexión",
+   "obtenido": "petición de prueba=True, 'Conexión buena Medición automática al abrir. Una imagen pequeña tardó 10 ms (≈ 2'",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-22",
+   "hu": "HU-008",
+   "criterio": "CA-02 · Se debe mostrar un indicador gráfico simple (semáforo: verde, amarillo, rojo) sobre el estado de la conexión actual.",
+   "accion": "Simular señal buena, regular y débil",
+   "esperado": "Semáforo con ícono + texto + color: verde (ok), amarillo (warn) y rojo (err)",
+   "obtenido": "ok: «Conexión buena»; warn: «Conexión regular»; err: «Conexión débil»",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-23",
+   "hu": "HU-008",
+   "criterio": "CA-03 · Si la conexión es deficiente, la plataforma debe sugerir automáticamente el uso del modo de voz o bajo consumo.",
+   "accion": "Simular señal débil y abrir «Mi trámite»",
+   "esperado": "Sugiere el modo ligero y deja el teclado listo (alternativa a la voz)",
+   "obtenido": "sugiere modo ligero=True, teclado visible=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-24",
+   "hu": "HU-008",
+   "criterio": "CA-01 · Al abrir la aplicación, el sistema debe realizar una prueba rápida de latencia y velocidad de red en segundo plano.",
+   "accion": "Complementaria · botón «Medir mi conexión»",
+   "esperado": "Muestra el nivel de conexión con recomendación",
+   "obtenido": "Conexión buena Una imagen pequeña tardó 13 ms (≈ 22182 kbps). Puedes usar voz sin problema",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-25",
+   "hu": "HU-009",
+   "criterio": "CA-01",
+   "accion": "Simular señal regular en «Mi trámite»",
+   "esperado": "El sistema ofrece activar el modo ligero y, al aceptar, queda activo",
+   "obtenido": "aviso=True, data-ligero=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-26",
+   "hu": "HU-009",
+   "criterio": "CA-02",
+   "accion": "Activar el modo ligero y medir logos, animaciones y sombras",
+   "esperado": "Las imágenes se sustituyen por texto y no quedan animaciones ni sombras",
+   "obtenido": "{'img': 'none', 'logo': 'none', 'texto': '\"VozTrámite\"', 'anim': 0, 'sombra': 0}",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-27",
+   "hu": "HU-009",
+   "criterio": "CA-03",
+   "accion": "Con señal regular y modo ligero, abrir «Mi trámite»",
+   "esperado": "Avisa que funciona con limitaciones y todas las funciones esenciales siguen disponibles (Hablar, lista de trámites, teclado)",
+   "obtenido": "aviso de modo ligero; Hablar, trámites, Teclado y duda disponibles",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-28",
+   "hu": "HU-010",
+   "criterio": "CA-01",
+   "accion": "Tocar Hablar (con el micrófono falso escuchando) y tocar otra vez para terminar",
+   "esperado": "Botón visible «Hablar»; escuchando muestra «Terminar de hablar» con aria-pressed y al tocar de nuevo se detiene",
+   "obtenido": "visible=True, escuchando=True, se detiene=True",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-29",
+   "hu": "HU-010",
+   "criterio": "CA-02",
+   "accion": "Dictar una fecha y mirar la pantalla a medio dictado, antes de que se guarde",
+   "esperado": "«Lo que escuché» muestra la transcripción parcial mientras habla y el dato aún no está guardado",
+   "obtenido": "parcial en pantalla='quince de ma', aún sin guardar=True",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-30",
+   "hu": "HU-010",
+   "criterio": "CA-03",
+   "accion": "Llegar a Confirmación y escuchar cada dato",
+   "esperado": "El asistente lee cada dato y pregunta «¿Es correcto?» antes de continuar; Generar sigue deshabilitado",
+   "obtenido": "Fecha de nacimiento: 15 de mayo de 1960. ¿Es correcto?",
+   "estado": "Cumple",
+   "nota": "Automática; la lectura se verifica en el registro de la síntesis de voz"
+  },
+  {
+   "id": "PA-31",
+   "hu": "HU-010",
+   "criterio": "CA-02",
+   "accion": "Complementaria · selector «Voz del asistente» en Ajustes (voces simuladas)",
+   "esperado": "El selector se llena, prioriza una voz femenina, guarda la elección y se ve en Perfil",
+   "obtenido": "voces=['Google español · Estados Unidos', 'Helena · España', 'Jorge · México'], por defecto=h, tras recargar=g",
+   "estado": "Cumple",
+   "nota": "Automática; las voces del sistema se simulan"
+  },
+  {
+   "id": "PA-32",
+   "hu": "HU-011",
+   "criterio": "CA-01",
+   "accion": "Confirmar un dato y mirar localStorage; recargar",
+   "esperado": "La respuesta confirmada queda guardada localmente y sobrevive a la recarga",
+   "obtenido": "guardado=True, tras recargar conserva confirmación=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-33",
+   "hu": "HU-011",
+   "criterio": "CA-02",
+   "accion": "Responder sin señal y volver la señal",
+   "esperado": "Se avisa que lo guardado sigue en este equipo y el trámite sigue en el mismo paso (sin reiniciar)",
+   "obtenido": "'Volvió la señal. Tus 1 respuestas siguen guardadas en este equipo (en esta demostración no', trámite conservado=renovar-dni",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-34",
+   "hu": "HU-011",
+   "criterio": "CA-03",
+   "accion": "En Conexión: antes de empezar, sin señal con una respuesta, y con señal de nuevo",
+   "esperado": "Muestra «Aún no empiezas», luego «1 respuesta guardada en este equipo, a la espera» y luego «No tienes respuestas a la espera»",
+   "obtenido": "1: Aún no empiezas un trámite.\nNo tien | 2: Avance guardado: Paso 1 de 6: Trámite. 1 respuesta guardada en este eq | 3: Avance guardado: Paso 1 de 6: Trámite. No tienes respuestas a la esper",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-35",
+   "hu": "HU-011",
+   "criterio": "CA-01",
+   "accion": "Complementaria · HE-02: la palabra «sincronizar» ya no aparece",
+   "esperado": "En Conexión, Perfil, Ayuda y avisos no se habla de sincronizar; se dice «guardadas en este equipo»",
+   "obtenido": "vistas con «sincroniz»=[], aviso='Volvió la señal. Tus 1 respuestas siguen guardadas en este e'",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-36",
+   "hu": "HU-012",
+   "criterio": "CA-01",
+   "accion": "Cambiar de trámite 6 veces y mirar el orden de las preguntas; responder una por voz",
+   "esperado": "El orden de las preguntas se sortea (aparecen ambos órdenes) y se puede responder por voz",
+   "obtenido": "órdenes vistos=[(0, 1), (1, 0)], respuesta por voz avanza a la pregunta 2=True",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-37",
+   "hu": "HU-012",
+   "criterio": "CA-02",
+   "accion": "Responder con mayúsculas, puntos y la variante «Cuzco»; fallar dos veces",
+   "esperado": "Tolera variaciones y, tras 2 fallos (nunca más de 3), ofrece alternativas",
+   "obtenido": "variantes aceptadas=True, fase tras 2 fallos=bloqueo (2 intentos)",
+   "estado": "Cumple",
+   "nota": "Automática; la tolerancia fonética se comprueba con variantes escritas, no con audio real"
+  },
+  {
+   "id": "PA-38",
+   "hu": "HU-012",
+   "criterio": "CA-03",
+   "accion": "Responder bien las dos preguntas y tocar «Continuar»",
+   "esperado": "Aparece «Identidad verificada» y se accede al paso Datos",
+   "obtenido": "verificada y entra a Datos",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-39",
+   "hu": "HU-013",
+   "criterio": "CA-01",
+   "accion": "Iniciar la verificación y contar preguntas por pantalla",
+   "esperado": "Una sola pregunta («Pregunta 1 de 2») y no se muestran varias instrucciones a la vez",
+   "obtenido": "1 pregunta visible, indicador presente",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-40",
+   "hu": "HU-013",
+   "criterio": "CA-02",
+   "accion": "Tocar Hablar por primera vez con permiso lento y contestar la 1.ª pregunta",
+   "esperado": "Antes del permiso explica para qué se usa el micrófono y el progreso pasa a «Pregunta 2 de 2»",
+   "obtenido": "explica el permiso antes de pedirlo=True, progreso=True",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-41",
+   "hu": "HU-013",
+   "criterio": "CA-03",
+   "accion": "Pedir repetir la pregunta con el botón y diciendo «repite»",
+   "esperado": "La pregunta actual se vuelve a leer con el botón y con el comando de voz",
+   "obtenido": "botón lee la pregunta=True, voz «repite» la lee de nuevo=True",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-42",
+   "hu": "HU-014",
+   "criterio": "CA-01",
+   "accion": "Responder mal la pregunta 1",
+   "esperado": "Mensaje simple y específico: qué paso falló («Revisa la pregunta 1 de 2») y cuántos intentos quedan",
+   "obtenido": "Esa respuesta no coincide Revisa la pregunta 1 de 2. Te quedan 1 intento. Tómate tu tiempo.  Pista 1: Pista: e",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-43",
+   "hu": "HU-014",
+   "criterio": "CA-02",
+   "accion": "Acertar la pregunta 1, fallar dos veces la 2 y tocar «Intentar otra vez»",
+   "esperado": "Se repite solo la pregunta 2 y la pregunta 1 queda validada",
+   "obtenido": "idIdx=1, fase=preg",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-44",
+   "hu": "HU-014",
+   "criterio": "CA-03",
+   "accion": "Fallar dos veces",
+   "esperado": "Ofrece ayuda y mecanismo alternativo: «Intentar otra vez», «Ver la pista», «Salir y guardar mi avance» y el canal oficial (agencia)",
+   "obtenido": "3 alternativas y canal oficial",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-45",
+   "hu": "HU-015",
+   "criterio": "CA-01",
+   "accion": "Decir «quiero sacar mi documento nuevo» y «antecedentes para un trabajo»",
+   "esperado": "Se traduce a «Renovación de DNI por caducidad» y a «Certificado de antecedentes», explicando por qué",
+   "obtenido": "traducciones con motivo",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-46",
+   "hu": "HU-015",
+   "criterio": "CA-02",
+   "accion": "Entrar a Datos y leer cada pregunta",
+   "esperado": "Pide un dato por vez y dice por qué lo necesita («¿Por qué lo pido?») antes de continuar",
+   "obtenido": "las 3 preguntas explican el motivo y son de a una: [True, True, True]",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-47",
+   "hu": "HU-015",
+   "criterio": "CA-03",
+   "accion": "En una pregunta de Datos tocar «Tengo una duda», preguntar «¿qué es la vigencia?» y volver",
+   "esperado": "Responde la duda sin salir del paso: al volver sigue la misma pregunta",
+   "obtenido": "duda respondida y misma pregunta",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-48",
+   "hu": "HU-015",
+   "criterio": "CA-01",
+   "accion": "Complementaria · HE-01: tocar una tarjeta y decir «quiero renovar mi dni» en 1366×768 y 360×640",
+   "esperado": "El botón «Continuar» y la confirmación quedan visibles sin desplazar; por texto «sí» avanza y «no» vuelve a la lista",
+   "obtenido": "ok en 1366×768 y 360×640",
+   "estado": "Cumple",
+   "nota": "Automática (mide con elementFromPoint)"
+  },
+  {
+   "id": "PA-49",
+   "hu": "HU-016",
+   "criterio": "CA-01",
+   "accion": "En Datos, antes de responder, leer el aviso del dato",
+   "esperado": "Dice qué dato necesita, para qué se usará y ante qué entidad (RENIEC)",
+   "obtenido": "¿Por qué lo pido? Lo pido para ubicar tu registro y preparar tu solicitud. Se usa solo para preparar tu solicitud ante RENIEC.  Decir la fecha por par",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-50",
+   "hu": "HU-016",
+   "criterio": "CA-02",
+   "accion": "Activar «Privado» en Confirmación y oír/leer los datos",
+   "esperado": "Los datos sensibles se ocultan en pantalla y no se leen en voz alta mientras el modo está activo",
+   "obtenido": "pantalla sin datos=True, voz='Fecha de nacimiento: dato oculto en pantalla; para escucharlo apaga el modo Priv'",
+   "estado": "Cumple",
+   "nota": "Automática; la lectura se verifica en el registro de la síntesis de voz"
+  },
+  {
+   "id": "PA-51",
+   "hu": "HU-016",
+   "criterio": "CA-03",
+   "accion": "Generar la constancia",
+   "esperado": "Muestra código VT-AAAA-NNNNNN, entidad, trámite, fecha y estado de la gestión",
+   "obtenido": "VT-2026-569122",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-52",
+   "hu": "HU-016",
+   "criterio": "CA-02",
+   "accion": "Complementaria · Modo privado antes de la constancia",
+   "esperado": "Fecha y celular se ocultan en la constancia",
+   "obtenido": "Fecha y celular ocultos",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-53",
+   "hu": "HU-016",
+   "criterio": "CA-01",
+   "accion": "Complementaria · Perfil: guardar nombre, recargar y «Borrar mis datos»",
+   "esperado": "El saludo usa el nombre; al borrar se limpian nombre, saludo y localStorage",
+   "obtenido": "saludo='Hola, Rosa. ¿Qué trámite quier', persiste=True, diálogo=True, claves=[]",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-54",
+   "hu": "HU-017",
+   "criterio": "CA-01",
+   "accion": "Entrar a Identidad",
+   "esperado": "Explica antes los pasos (2 preguntas), que no hace falta lector ni claves, y que es simulada",
+   "obtenido": "explicación previa mostrada",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-55",
+   "hu": "HU-017",
+   "criterio": "CA-02",
+   "accion": "Recorrer las etapas de Identidad con la voz del asistente",
+   "esperado": "Cada etapa se dice en voz alta: introducción (simulación), pregunta y verificación",
+   "obtenido": "Entendí: Renovación de DNI por caducidad. «Renovar el DNI» es pedir un DNI nuevo porque el que tienes ya venci",
+   "estado": "Cumple",
+   "nota": "Automática; se lee el registro de la síntesis de voz"
+  },
+  {
+   "id": "PA-56",
+   "hu": "HU-017",
+   "criterio": "CA-03",
+   "accion": "Responder bien y responder mal",
+   "esperado": "Informa claramente «Identidad verificada» o que hay que corregir («Esa respuesta no coincide»)",
+   "obtenido": "error claro=True, éxito claro=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-57",
+   "hu": "HU-018",
+   "criterio": "CA-01",
+   "accion": "Entrar a Identidad y leer «¿Tengo DNI electrónico?»",
+   "esperado": "Explica en lenguaje sencillo qué es (un DNI con chip) y que aquí no se necesita",
+   "obtenido": "explicación del DNIe",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-58",
+   "hu": "HU-018",
+   "criterio": "CA-02",
+   "accion": "Abrir «Si algún día lo necesitas: paso a paso»",
+   "esperado": "Indica paso a paso cómo usarlo (3 pasos)",
+   "obtenido": "3 pasos visibles",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-59",
+   "hu": "HU-018",
+   "criterio": "CA-03",
+   "accion": "Tocar el término «DNI electrónico»",
+   "esperado": "Da una explicación adicional sin tecnicismos, con «Qué hacer»",
+   "obtenido": "DNI electrónico (DNIe) Un DNI con un chip que permite comprobar quién eres por internet. Es como una",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-60",
+   "hu": "HU-021",
+   "criterio": "CA-01",
+   "accion": "Completar la verificación",
+   "esperado": "Aviso verde con role=status (visual) y lo dice en voz alta (auditivo)",
+   "obtenido": "alerta ok con role=status=True, dicho=' qué distrito naciste? Listo, tu identidad quedó verificada.'",
+   "estado": "Cumple",
+   "nota": "Automática; la voz se verifica en el registro de la síntesis"
+  },
+  {
+   "id": "PA-61",
+   "hu": "HU-021",
+   "criterio": "CA-02",
+   "accion": "Verificar y mirar el paso antes de tocar «Continuar»",
+   "esperado": "La confirmación se muestra y el trámite sigue en Identidad hasta que la persona toca Continuar",
+   "obtenido": "se queda en Identidad=True, avanza al continuar=datos",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-62",
+   "hu": "HU-021",
+   "criterio": "CA-03",
+   "accion": "Responder mal y leer el mensaje",
+   "esperado": "Informa el problema en lenguaje cotidiano, sin mensajes técnicos",
+   "obtenido": "Esa respuesta no coincide Revisa la pregunta 1 de 2. Te quedan 1 intento. Tómate tu tiempo",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-63",
+   "hu": "HU-023",
+   "criterio": "CA-01",
+   "accion": "Tocar un término subrayado y buscar «captcha» en el glosario",
+   "esperado": "Se explica el término con ejemplo y el glosario filtra",
+   "obtenido": "info=True, resultados glosario=1",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-64",
+   "hu": "HU-023",
+   "criterio": "CA-02",
+   "accion": "Tocar «Tengo una duda» y decir «qué es la vigencia»",
+   "esperado": "El asistente explica el término pedido por voz",
+   "obtenido": "El tiempo en que tu papel sirve. Un certificado con vigencia de 90 día",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-65",
+   "hu": "HU-023",
+   "criterio": "CA-03",
+   "accion": "En Requisitos tocar el término «apoderado» (antecedentes penales)",
+   "esperado": "La explicación dice qué hacer, no solo la definición",
+   "obtenido": "Apoderado La persona a la que das permiso para hacer un trámite por ti. Tu hijo, con un poder notarial, puede recoger tu",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-66",
+   "hu": "HU-025",
+   "criterio": "CA-01",
+   "accion": "Recorrer los pasos y leer la instrucción de cada uno",
+   "esperado": "Cada paso muestra su pregunta/título y una instrucción clara («Ejemplo para decir» y «Después:»)",
+   "obtenido": "pasos sin instrucción: []",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-67",
+   "hu": "HU-025",
+   "criterio": "CA-02",
+   "accion": "Completar Requisitos y tocar Continuar",
+   "esperado": "El sistema avisa «Paso completado: Requisitos» (role=status)",
+   "obtenido": "Paso completado: Requisitos",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-68",
+   "hu": "HU-025",
+   "criterio": "CA-03",
+   "accion": "En cada paso tocar «¿Qué hago aquí?»",
+   "esperado": "Muestra y lee una explicación breve y persistente del paso actual (no un aviso temporal)",
+   "obtenido": "ayuda por paso en 5 pasos",
+   "estado": "Cumple",
+   "nota": "Automática; la lectura se verifica en el registro de la síntesis"
+  },
+  {
+   "id": "PA-69",
+   "hu": "HU-025",
+   "criterio": "CA-01",
+   "accion": "Complementaria · panel «Tu avance»",
+   "esperado": "El paso actual está marcado con aria-current",
+   "obtenido": "Paso actual marcado",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-70",
+   "hu": "HU-026",
+   "criterio": "CA-01",
+   "accion": "Medir las frases del asistente en trámite, requisitos, identidad y datos",
+   "esperado": "Frases cortas: promedio < 18 palabras",
+   "obtenido": "5.3 palabras por frase",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-71",
+   "hu": "HU-026",
+   "criterio": "CA-02",
+   "accion": "Buscar tecnicismos en el texto del asistente en cada paso",
+   "esperado": "No aparece jerga técnica (API, JSON, token, localStorage, endpoint, caché, cookie)",
+   "obtenido": "sin jerga",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-72",
+   "hu": "HU-026",
+   "criterio": "CA-03",
+   "accion": "Pedir explicación adicional: tocar un término y usar «Tengo una duda»",
+   "esperado": "Explica el término y responde la duda sin salir del paso",
+   "obtenido": "término=True, duda=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-73",
+   "hu": "HU-027",
+   "criterio": "CA-01",
+   "accion": "Avanzar por Requisitos, Identidad y Datos tras interactuar",
+   "esperado": "El asistente dice las instrucciones de cada paso en voz alta",
+   "obtenido": "Entendí: Renovación de DNI por caducidad. «Renovar el DNI» es pedir un DNI nuevo porque el que tiene",
+   "estado": "Cumple",
+   "nota": "Automática; se lee el registro de la síntesis de voz"
+  },
+  {
+   "id": "PA-74",
+   "hu": "HU-027",
+   "criterio": "CA-02",
+   "accion": "Pedir repetir con el botón y con «repetir»",
+   "esperado": "La instrucción se repite",
+   "obtenido": "repite con botón y con voz",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-75",
+   "hu": "HU-027",
+   "criterio": "CA-03",
+   "accion": "Verificar la identidad y generar la constancia",
+   "esperado": "El asistente confirma por voz cada acción lograda («verificada», «Preparé tu solicitud»)",
+   "obtenido": " 9. Paga el derecho de tramitación, lleva tu DNI a la agencia Cusco y muestra este código.",
+   "estado": "Cumple",
+   "nota": "Automática; se lee el registro de la síntesis de voz"
+  },
+  {
+   "id": "PA-76",
+   "hu": "HU-027",
+   "criterio": "CA-01",
+   "accion": "Complementaria · pregunta de Datos con ejemplo",
+   "esperado": "Cada pregunta trae ayuda y ejemplo para decir",
+   "obtenido": "Ejemplo presente",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-77",
+   "hu": "HU-028",
+   "criterio": "CA-01",
+   "accion": "Entrar a Confirmación y tocar Repetir",
+   "esperado": "El sistema repite el dato ingresado antes de continuar",
+   "obtenido": "Fecha de nacimiento: 15 de mayo de 1960. ¿Es correcto?",
+   "estado": "Cumple",
+   "nota": "Automática; lectura verificada en el registro de la síntesis"
+  },
+  {
+   "id": "PA-78",
+   "hu": "HU-028",
+   "criterio": "CA-02",
+   "accion": "Corregir el celular desde Confirmación",
+   "esperado": "Se puede confirmar o corregir cada dato; la corrección vuelve a Confirmación",
+   "obtenido": "3 datos confirmables; dato corregido",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-79",
+   "hu": "HU-028",
+   "criterio": "CA-03",
+   "accion": "Con datos sin confirmar, escribir «generar» y tocar el botón; luego confirmar todo",
+   "esperado": "Generar sigue deshabilitado hasta confirmar los 3 datos",
+   "obtenido": "deshabilitado al inicio=True, con 1 confirmado=True, con 3=False",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-80",
+   "hu": "HU-029",
+   "criterio": "CA-01",
+   "accion": "Observar el panel «Tu avance» y la barra durante el recorrido",
+   "esperado": "Guía por las 6 etapas con el paso actual marcado en cada una",
+   "obtenido": "6 etapas; ['Paso 1 de 6 · Trámite', 'Paso 2 de 6 · Requisitos', 'Paso 3 de 6 · Identidad']",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-81",
+   "hu": "HU-029",
+   "criterio": "CA-02",
+   "accion": "Hacer todo el flujo del DNI sin salir de la página",
+   "esperado": "Llega a la constancia en una sola pestaña, sin enlaces externos ni ventanas nuevas",
+   "obtenido": "constancia generada, pestañas=1, enlaces externos=0",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-82",
+   "hu": "HU-029",
+   "criterio": "CA-03",
+   "accion": "Fallar dos veces una fecha",
+   "esperado": "Ofrece ayuda: «Repetir pregunta», teclado y controles grandes",
+   "obtenido": "ayuda ofrecida tras 2 fallos",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-83",
+   "hu": "HU-030",
+   "criterio": "CA-01",
+   "accion": "Escribir una frase sin sentido y una fecha inválida",
+   "esperado": "Mensaje «No te entendí» con alternativa",
+   "obtenido": "error amable con reintento",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-84",
+   "hu": "HU-030",
+   "criterio": "CA-02",
+   "accion": "Dar una fecha inexistente, futura y con año imposible (HE-11)",
+   "esperado": "Cada mensaje explica la causa: «Ese día no existe», «Esa fecha aún no llega», «Revisa el año»",
+   "obtenido": "mensajes específicos: [True, True, True, True]",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-85",
+   "hu": "HU-030",
+   "criterio": "CA-03",
+   "accion": "Corregir un dato en Confirmación",
+   "esperado": "Se corrige sin reiniciar el trámite: los otros datos y las confirmaciones se conservan",
+   "obtenido": "solo cambió el celular",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-86",
+   "hu": "HU-030",
+   "criterio": "CA-01",
+   "accion": "Complementaria · sin reconocimiento de voz (navegador sin SpeechRecognition)",
+   "esperado": "Mensaje de navegador sin voz y teclado disponible",
+   "obtenido": "mensaje=True, Hablar deshabilitado=True, teclado=True, responde por teclado=True, compatibilidad=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-87",
+   "hu": "HU-030",
+   "criterio": "CA-01",
+   "accion": "Complementaria · IA simulada con page.route (200 y 500) y recorrido de Datos",
+   "esperado": "Con IA: etiqueta y trámite RUC; con 500: análisis local; Identidad/Datos/Confirmación no llaman al endpoint",
+   "obtenido": "etiqueta=True, RUC=True, solo texto+contexto=True, llamadas en Datos=0, con 500 sigue local=True",
+   "estado": "Cumple",
+   "nota": "Automática; el Worker se simula con page.route"
+  },
+  {
+   "id": "PA-88",
+   "hu": "HU-030",
+   "criterio": "CA-01",
+   "accion": "Complementaria · apagar «Usar IA» y probar «quiero sacar mi RUC» y «Tengo una duda»",
+   "esperado": "0 llamadas al endpoint con la IA apagada, se recuerda al recargar y al encenderla vuelve a llamar",
+   "obtenido": "llamadas con IA apagada=0, se recuerda=True, al encender llama=True",
+   "estado": "Cumple",
+   "nota": "Automática; el Worker se simula con page.route"
+  },
+  {
+   "id": "PA-89",
+   "hu": "HU-030",
+   "criterio": "CA-03",
+   "accion": "Complementaria · «¿Te sirvió?», «No es lo que quise decir» y aviso «¿Qué hace la IA?»",
+   "esperado": "El voto queda en localStorage; «No es lo que quise decir» vuelve a la lista; el aviso se descarta y no vuelve",
+   "obtenido": "aviso=True, según IA=True, gob.pe=True, voto=True, descartable=True, lista=True, motivo local=True",
+   "estado": "Cumple",
+   "nota": "Automática; el Worker se simula con page.route"
+  },
+  {
+   "id": "PA-90",
+   "hu": "HU-030",
+   "criterio": "CA-01",
+   "accion": "Complementaria · «Envíanos tu opinión» vacío y válido",
+   "esperado": "Vacío: aria-invalid y mensaje; válido: se guarda con fecha y aparece el aviso de gracias",
+   "obtenido": "vacío→aria-invalid=True, gracias=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-91",
+   "hu": "HU-031",
+   "criterio": "CA-01",
+   "accion": "Elegir un trámite y entrar a Requisitos",
+   "esperado": "Los requisitos se informan antes de Identidad y Datos: 3 visibles y «Ver los 5»",
+   "obtenido": "paso=requisitos, 3 → 5 requisitos",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-92",
+   "hu": "HU-031",
+   "criterio": "CA-02",
+   "accion": "Leer los requisitos de DNI y antecedentes",
+   "esperado": "Lenguaje sencillo: los términos difíciles están marcados con explicación y no hay tecnicismos",
+   "obtenido": "términos explicables: DNI=1, penales=3",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-93",
+   "hu": "HU-031",
+   "criterio": "CA-03",
+   "accion": "En Requisitos tocar «Repetir»",
+   "esperado": "Los requisitos se leen de nuevo",
+   "obtenido": "Para este trámite necesitas: Tu DNI actual, aunque esté vencido, El recibo de pago por der",
+   "estado": "Cumple",
+   "nota": "Automática; lectura verificada en el registro de la síntesis"
+  },
+  {
+   "id": "PA-94",
+   "hu": "HU-032",
+   "criterio": "CA-01",
+   "accion": "Recargar la página a mitad del trámite (y abrir sin hash)",
+   "esperado": "Se conservan los pasos completados: retoma el mismo paso con aviso",
+   "obtenido": "recarga=True; sin hash → #/tramite, aviso=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-95",
+   "hu": "HU-032",
+   "criterio": "CA-02",
+   "accion": "Fallar dos veces, «Salir y guardar mi avance» y continuar desde Inicio",
+   "esperado": "Desde «Continúa donde quedaste» se vuelve a la misma pregunta pendiente",
+   "obtenido": "tarjeta «Continúa donde quedaste»=True, vuelve a la pregunta 2",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-96",
+   "hu": "HU-032",
+   "criterio": "CA-03",
+   "accion": "Recargar en Identidad y leer el aviso",
+   "esperado": "Antes de continuar dice desde qué punto se retoma («Sigues en: Paso 3 de 6: Identidad»)",
+   "obtenido": "Retomaste donde quedaste Sigues en: Paso 3 de 6: Identidad. Tu avance estaba guardado en este equipo. Primero, verifico ",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-97",
+   "hu": "HU-032",
+   "criterio": "CA-01",
+   "accion": "Complementaria · «Empezar otro trámite» con confirmación y «Deshacer» (HE-04)",
+   "esperado": "Pide confirmación en un diálogo; al confirmar reinicia con «Deshacer», que restaura el paso",
+   "obtenido": "diálogo=True, cancelar conserva=True, reinicia=True, aviso=True, deshacer=True",
+   "estado": "Cumple",
+   "nota": "Automática"
+  },
+  {
+   "id": "PA-98",
+   "hu": "HU-032",
+   "criterio": "CA-02",
+   "accion": "Complementaria · Historial: flujo completo y «Ver resumen»",
+   "esperado": "Aparece «En curso» y luego «Solicitud preparada» con el mismo código; el resumen respeta el modo privado",
+   "obtenido": "vacío=True, en curso=True, preparado=True (VT-2026-843805), resumen=True, privado=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-99",
+   "hu": "HU-032",
+   "criterio": "CA-01",
+   "accion": "Complementaria · modo prueba (?modo=prueba): código, SUS y CSV",
+   "esperado": "Banda con participante; SUS de 10 ítems = 50; el CSV trae la fila con exito=1; sin modo prueba no se guarda nada",
+   "obtenido": "diálogo=True, banda=True, SUS=50 de 100, CSV=True, sin modo prueba no guarda=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-100",
+   "hu": "HU-033",
+   "criterio": "CA-01",
+   "accion": "Revisar enlaces y hacer el flujo completo; cambiar de vista por hash, clic y «atrás»",
+   "esperado": "Ningún enlace sale del sitio, una sola pestaña, 12 vistas por hash con aria-current, título y foco en su encabezado",
+   "obtenido": "42 enlaces, 0 externos; fallos de vista=[]; clic=True, atrás=True, desconocido→inicio=True, skip-link=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-101",
+   "hu": "HU-033",
+   "criterio": "CA-02",
+   "accion": "Ver costo, vigencia y canal de los 4 trámites y de «Ayuda»",
+   "esperado": "La información de otras entidades se muestra dentro de la app (como texto); ningún enlace externo",
+   "obtenido": "trámites sin costo/vigencia=[], canal oficial como texto en Ayuda, enlaces externos=0",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-102",
+   "hu": "HU-033",
+   "criterio": "CA-03",
+   "accion": "Mirar el indicador de avance en cada paso, en 1440 y 390 px",
+   "esperado": "El «Paso X de 6» y el panel de avance están siempre visibles",
+   "obtenido": "indicador visible en 4 pasos, escritorio y móvil",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-103",
+   "hu": "HU-033",
+   "criterio": "CA-01",
+   "accion": "Complementaria · vistas Ayuda, Privacidad, Accesibilidad y Acerca de en 1440 y 390 px",
+   "esperado": "Cada vista con su título y foco en el h1; un solo pie con 5 enlaces internos (≥ 48 px)",
+   "obtenido": "4 vistas con título y foco; pie único con 5 enlaces internos",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-104",
+   "hu": "HU-034",
+   "criterio": "CA-01",
+   "accion": "Terminar la pregunta de fecha",
+   "esperado": "Un texto destacado dice «Después: …» y el asistente anuncia por voz la siguiente acción (la pregunta de la agencia)",
+   "obtenido": "«Después:» en pantalla=True, voz anuncia='¿En qué agencia quieres recoger tu nuevo DNI? Elige o di el '",
+   "estado": "Cumple",
+   "nota": "Automática; voz verificada en el registro de la síntesis"
+  },
+  {
+   "id": "PA-105",
+   "hu": "HU-034",
+   "criterio": "CA-02",
+   "accion": "Verificar la identidad y revisar dónde queda el foco",
+   "esperado": "El elemento activo (Continuar) recibe el foco y es el botón principal resaltado",
+   "obtenido": "{'a': 'continuar', 'c': 'btn btn-primary'}",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-106",
+   "hu": "HU-034",
+   "criterio": "CA-03",
+   "accion": "Decir «¿qué debo hacer ahora?» en Datos",
+   "esperado": "Responde con una explicación concisa del paso (¿Qué hago aquí?)",
+   "obtenido": "¿Qué hago aquí? Responde esta pregunta con tu voz o escribiendo. Dila como la dirías normalmente. Ej",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-107",
+   "hu": "HU-037",
+   "criterio": "CA-01",
+   "accion": "Sin señal, escribir una respuesta y mirar localStorage",
+   "esperado": "La respuesta queda guardada en el equipo (cola local) antes de enviarse; voz deshabilitada y aviso de «Sin conexión»",
+   "obtenido": "voz deshabilitada=True, aviso=True, cola local=1",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-108",
+   "hu": "HU-037",
+   "criterio": "CA-02",
+   "accion": "Simular señal débil con la página abierta",
+   "esperado": "Muestra un aviso de espera («Tu conexión está débil… tu avance sigue guardado») sin recargar la página",
+   "obtenido": "aviso=True, la página no se recargó=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-109",
+   "hu": "HU-037",
+   "criterio": "CA-03",
+   "accion": "Responder sin señal y volver la señal sin tocar nada más",
+   "esperado": "La cola se vacía sola y se avisa que todo sigue guardado",
+   "obtenido": "cola 1→0; 'Volvió la señal. Tus 1 respuestas siguen guardadas en este equipo (en '",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-110",
+   "hu": "HU-038",
+   "criterio": "CA-01",
+   "accion": "Generar la constancia",
+   "esperado": "Se ve en la misma página con código VT-AAAA-NNNNNN, sin descargas",
+   "obtenido": "VT-2026-341804",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-111",
+   "hu": "HU-038",
+   "criterio": "CA-02",
+   "accion": "Revisar la constancia y leer el código QR con OpenCV",
+   "esperado": "Muestra n.º de trámite, fecha, sede y un código QR que decodifica el n.º de trámite",
+   "obtenido": "campos=True, QR decodificado='VozTramite VT-2026-767462' (esperado 'VozTramite VT-2026-767462')",
+   "estado": "Cumple",
+   "nota": "Automática; el QR se captura y se decodifica con cv2.QRCodeDetector"
+  },
+  {
+   "id": "PA-112",
+   "hu": "HU-038",
+   "criterio": "CA-03",
+   "accion": "En la constancia tocar «Escuchar resumen»",
+   "esperado": "Lee por voz el resumen y el código",
+   "obtenido": "Listo. Preparé tu solicitud. Tu código es V T - 2 0 2 6 - 9 2 4 3 2 6. Paga el d",
+   "estado": "Cumple",
+   "nota": "Automática; lectura verificada en el registro de la síntesis"
+  },
+  {
+   "id": "PA-113",
+   "hu": "HU-039",
+   "criterio": "CA-01",
+   "accion": "Dictar por voz los campos del DNI (fecha, agencia, celular), de antecedentes (2 opciones y correo) y de licencia (opción, fecha, sí/no)",
+   "esperado": "Todos los tipos de campo aceptan voz y avanzan",
+   "obtenido": "DNI=True, antecedentes=True, licencia=True",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-114",
+   "hu": "HU-039",
+   "criterio": "CA-02",
+   "accion": "Dictar con el campo de teclado visible y mirar el campo a medio dictado",
+   "esperado": "La transcripción aparece en tiempo real en la casilla y en «Lo que escuché»",
+   "obtenido": "casilla='quince de ma', eco='quince de ma'",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-115",
+   "hu": "HU-039",
+   "criterio": "CA-03",
+   "accion": "En Confirmación decir «corregir» y dictar otro celular",
+   "esperado": "La corrección se dicta sin seleccionar ni borrar texto y se vuelve a Confirmación con el dato nuevo",
+   "obtenido": "abre la pregunta=True, nuevo celular=999876543",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-116",
+   "hu": "HU-039",
+   "criterio": "CA-01",
+   "accion": "Complementaria · dictar el correo «rosa punto quispe arroba gmail punto com»",
+   "esperado": "Se interpreta como rosa.quispe@gmail.com y aparece en Confirmación",
+   "obtenido": "correo en Confirmación, otro ejemplo=rosa_25@hotmail.com",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-117",
+   "hu": "HU-039",
+   "criterio": "CA-01",
+   "accion": "Complementaria · antecedentes penales completo por teclado hasta la constancia",
+   "esperado": "Constancia con S/ 40.40, canal como texto, historial y sin enlaces externos",
+   "obtenido": "variante=True, requisitos 3→5, costo=True, constancia=VT-2026-748705, canal=True, historial=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-118",
+   "hu": "HU-042",
+   "criterio": "CA-01",
+   "accion": "Contar preguntas visibles en Identidad y Datos",
+   "esperado": "Una sola pregunta por pantalla",
+   "obtenido": "identidad=1, datos=1",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-119",
+   "hu": "HU-042",
+   "criterio": "CA-02",
+   "accion": "En Datos responder algo inválido; luego válido",
+   "esperado": "No avanza hasta que el dato esté ingresado y correcto",
+   "obtenido": "inválido se queda en 0; válido avanza a 1",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-120",
+   "hu": "HU-042",
+   "criterio": "CA-03",
+   "accion": "Mirar «Paso X de 6» en los 6 pasos",
+   "esperado": "Indicador numérico en cada pantalla",
+   "obtenido": "Paso 1 de 6 · Trámite / Paso 2 de 6 · Requisitos / Paso 3 de 6 · Identidad / Paso 4 de 6 · Datos / Paso 5 de 6 · Confirmación / Paso 6 de 6 · Constancia",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-121",
+   "hu": "HU-047",
+   "criterio": "CA-01",
+   "accion": "Medir botones, el botón HABLAR, el contraste y las etiquetas en el asistente",
+   "esperado": "Botones ≥ 48 px, HABLAR ≥ 64 px, contraste AA (≥ 4.5:1) y etiquetas «Continuar», «Repetir», «Hablar»",
+   "obtenido": "botones <48 px=0, HABLAR=64 px, contraste=7.8:1 y 7.8:1",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-122",
+   "hu": "HU-047",
+   "criterio": "CA-02",
+   "accion": "Hacer por voz las acciones críticas: elegir, continuar, empezar, confirmar, corregir y generar",
+   "esperado": "Todas las acciones críticas se pueden hacer diciéndolas (además del toque)",
+   "obtenido": "elegir/continuar=True, empezar=True, datos=True, corregir=True, generar=True",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-123",
+   "hu": "HU-047",
+   "criterio": "CA-03",
+   "accion": "Quedarse sin tocar nada en Identidad (umbral de inactividad de 0,9 s en la prueba)",
+   "esperado": "Aparece y se dice «Tómate tu tiempo, tus datos están guardados»",
+   "obtenido": "Tómate tu tiempo, tus datos están guardados. No hay prisa. Cuando quieras, sigue",
+   "estado": "Cumple",
+   "nota": "Automática; el tiempo de inactividad se acorta con VT_CONFIG.inactividadMs para no esperar 45 s"
+  },
+  {
+   "id": "PA-124",
+   "hu": "HU-047",
+   "criterio": "CA-01",
+   "accion": "Complementaria · modo simple (una columna) y layout en móvil y desktop",
+   "esperado": "Modo simple oculta el panel lateral; a 375×812 y 360×640 el h2 y «Continuar» quedan visibles; a 1366×768 la conversación mide ≥ 300 px",
+   "obtenido": "data-simple=1, lateral antes/después=True/False, conversación=367 px, fallos=[]",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-125",
+   "hu": "HU-048",
+   "criterio": "CA-01",
+   "accion": "En Confirmación confirmar uno a uno y revisar lo que el asistente dijo",
+   "esperado": "Cada dato se repite en voz alta («Etiqueta: valor. ¿Es correcto?») y exige validación explícita",
+   "obtenido": "[True, True, True]; a recoger tu DNI: agencia de Cusco. Celular para avisos: 9 1 2 3 4 5 6 7 8. Todo confirmado. Toca Generar mi constancia.",
+   "estado": "Cumple",
+   "nota": "Automática; lectura verificada en el registro de la síntesis"
+  },
+  {
+   "id": "PA-126",
+   "hu": "HU-048",
+   "criterio": "CA-02",
+   "accion": "Confirmar los 3 datos y oír el cierre",
+   "esperado": "El asistente narra un resumen global (trámite y todos los datos) antes del envío definitivo",
+   "obtenido": "Resumen de Renovación de DNI por caducidad. Fecha de nacimiento: 15 de mayo de 1960. Agencia para recoger tu D",
+   "estado": "Cumple",
+   "nota": "Automática; lectura verificada en el registro de la síntesis"
+  },
+  {
+   "id": "PA-127",
+   "hu": "HU-048",
+   "criterio": "CA-03",
+   "accion": "Generar la constancia",
+   "esperado": "Se emite una señal sonora, se muestra el n.º de trámite y se lee el mensaje de recepción",
+   "obtenido": "tonos=1, código visible, mensaje leído",
+   "estado": "Cumple",
+   "nota": "Automática; la señal sonora se verifica con un AudioContext falso que cuenta los tonos"
+  },
+  {
+   "id": "PA-128",
+   "hu": "Accesibilidad",
+   "criterio": "WCAG 2.5.5",
+   "accion": "Medir botones y enlaces de navegación en móvil, tablet y desktop",
+   "esperado": "Objetivo táctil ≥ 48 px y los ítems de navegación correctos por breakpoint",
+   "obtenido": "Todos ≥ 48 px; navegación correcta en 390, 768 y 1440",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-129",
+   "hu": "Accesibilidad",
+   "criterio": "WCAG 1.1.1 / 3.1.1",
+   "accion": "Revisar imágenes e idioma",
+   "esperado": "Todas las imágenes con alt; html lang=es",
+   "obtenido": "imágenes sin alt=0, lang=es",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-130",
+   "hu": "Accesibilidad",
+   "criterio": "WCAG 2.1.1 / 2.4.7",
+   "accion": "Recorrer con Tab",
+   "esperado": "El enlace «Ir al asistente» es lo primero en recibir el foco",
+   "obtenido": "primer foco=skip-link",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-131",
+   "hu": "Accesibilidad",
+   "criterio": "WCAG 4.1.2 / 1.3.1",
+   "accion": "Abrir el aviso inicial y navegar sin errores en consola por las 12 vistas y el flujo completo",
+   "esperado": "Cero errores de consola y de página en todas las vistas (la IA está apagada para no llamar a la red)",
+   "obtenido": "sin errores en 12 vistas, en escritorio y móvil",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-132",
+   "hu": "Responsive",
+   "criterio": "5.3 · la barra de acciones no se superpone al contenido",
+   "accion": "Complementaria (HU-047) · la barra de acciones no se superpone al contenido: Requisitos, Identidad (aviso de simulación y campo de respuesta) y Confirmación en 1440×900 y 390×844",
+   "esperado": "«← Atrás» (≥ 48 px, aria-label «Volver al paso anterior») está en la cabecera y se oculta en el primer paso; la acción principal está en la zona inferior y no queda ninguna barra .paso-acc ni elemento sticky dentro del contenido; la zona inferior no se cruza con el contenido y, al llegar al final, el último elemento y el campo de respuesta quedan enteros fuera de ella",
+   "obtenido": "1440×900 y 390×844: Atrás en la cabecera (oculto al inicio), acción principal abajo, sin barra sticky en el contenido y sin cruce con la zona inferior",
+   "estado": "Cumple",
+   "nota": "Automática (getBoundingClientRect en el contenedor con scroll y en la página)"
+  },
+  {
+   "id": "PA-133",
+   "hu": "Responsive",
+   "criterio": "5.2 · móvil 360",
+   "accion": "Abrir en móvil 360 px",
+   "esperado": "Sin desplazamiento horizontal",
+   "obtenido": "scrollWidth inicio=360, trámite=360",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-134",
+   "hu": "Responsive",
+   "criterio": "5.2 · tablet 768",
+   "accion": "Abrir en tablet 768 px",
+   "esperado": "Sin desplazamiento horizontal",
+   "obtenido": "scrollWidth inicio=768, trámite=768",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-135",
+   "hu": "Responsive",
+   "criterio": "5.2 · desktop 1440, 1536 y 1920",
+   "accion": "Abrir en desktop 1440, 1536 y 1920 px (inicio y trámite)",
+   "esperado": "Sin desplazamiento horizontal, barra lateral visible y ningún botón recortado",
+   "obtenido": "1440, 1536 y 1920 px: sin scroll horizontal, barra lateral y botones dentro de la ventana",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-136",
+   "hu": "Responsive",
+   "criterio": "5.4 · ningún texto desborda en móvil",
+   "accion": "Complementaria (HU-047) · en 360 y 390 px recorrer el trámite (Trámite por http y abierto como archivo con el error de voz, Requisitos, Identidad con el aviso de simulación y la pregunta, Datos, Confirmación y Constancia), con el menú «Ayuda» abierto, y las otras vistas",
+   "esperado": "Ningún elemento con scrollWidth > clientWidth ni con un borde fuera de la pantalla, sin scroll horizontal; con la voz no disponible el chip dice «Voz no disponible» y la explicación larga aparece una sola vez",
+   "obtenido": "44 pantallas a 360 y 390 px sin texto desbordado; chip «Voz no disponible» y una sola explicación",
+   "estado": "Cumple",
+   "nota": "Automática (getBoundingClientRect y scrollWidth en cada pantalla)"
+  },
+  {
+   "id": "PA-137",
+   "hu": "Responsive",
+   "criterio": "5.5 · cabecera y zona inferior livianas en móvil",
+   "accion": "Complementaria (HU-047) · en 390×844: medir la cabecera fija, la barra de progreso, la zona inferior (sin y con acción principal) y usar el menú «Ayuda» (abrir, Tab, Esc, opciones)",
+   "esperado": "Cabecera fija ≤ 64 px con «Paso N de 6 · Nombre» y barra role=progressbar; sin tarjeta «Tu avance»; zona inferior ≤ 150 px sin acción principal y ≤ 170 px con ella; HABLAR 64 px; «Ayuda» (aria-expanded) agrupa Repetir, Tengo una duda y ¿Qué hago aquí? (≥ 48 px); Tab no sale de la hoja y Esc la cierra devolviendo el foco",
+   "obtenido": "cabecera 61 px, zona inferior 107 px sin acción y 165 px con acción; menú Ayuda accesible",
+   "estado": "Cumple",
+   "nota": "Automática (getBoundingClientRect y teclado de Playwright)"
+  },
+  {
+   "id": "PA-138",
+   "hu": "HE-03 (HU-032)",
+   "criterio": "Control y libertad · severidad 3",
+   "accion": "Identidad: «Atrás» de la pregunta 2 a la 1; Datos: «Atrás» de la 2 a la 1; luego «Atrás» y «Adelante» del navegador",
+   "esperado": "Cada pregunta tiene «Atrás»; vuelve a la pregunta anterior sin perder lo respondido; el navegador retrocede un paso del trámite sin salir (#/tramite) y adelante lo restaura",
+   "obtenido": "«Atrás» en la pregunta=True, vuelve a la anterior=True, conserva lo respondido=True, navegador atrás sigue en #/tramite=True, adelante=True",
+   "estado": "Cumple",
+   "nota": "Automática (go_back/go_forward de Playwright)"
+  },
+  {
+   "id": "PA-139",
+   "hu": "HE-05 (HU-026)",
+   "criterio": "Consistencia · severidad 2",
+   "accion": "Recorrer las vistas buscando nombres antiguos de funciones",
+   "esperado": "Un solo nombre por función: sin «Hacer una pregunta», «Pregúntame», «Ajustes de lectura», «Empezar de nuevo», «Hacer otro trámite»; la constancia dice «Qué hacer ahora»",
+   "obtenido": "nombres antiguos=[], tarjeta de la constancia='Qué hacer ahora'",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-140",
+   "hu": "HE-06 (HU-003)",
+   "criterio": "Prevención de errores · severidad 3",
+   "accion": "Entrar a Identidad y esperar 6 s sin tocar nada",
+   "esperado": "El aviso de simulación y los datos de ejemplo están fijos en pantalla (no en un toast temporal)",
+   "obtenido": "aviso permanente con datos de ejemplo",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-141",
+   "hu": "HE-07 (HU-047)",
+   "criterio": "Reconocer en lugar de recordar · severidad 3",
+   "accion": "Con modo simple, mirar los botones Repetir, Teclado, Tengo una duda y ¿Qué hago aquí?",
+   "esperado": "Texto visible y nombre accesible en cada uno",
+   "obtenido": "['Teclado', 'Repetir', 'Tengo una duda', '¿Qué hago aquí?']",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-142",
+   "hu": "HE-08 (HU-002)",
+   "criterio": "Flexibilidad y eficiencia · severidad 2",
+   "accion": "En Ajustes elegir velocidad «Lenta» y «Hablo despacio»",
+   "esperado": "La lectura baja a 0.75 y «Hablo despacio» queda activo y guardado",
+   "obtenido": "velocidad lectura=0.75, despacio guardado=True",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-143",
+   "hu": "HE-09 (HU-029)",
+   "criterio": "Estética y minimalismo · severidad 2",
+   "accion": "En Confirmación a 390×844 y 360×640, medir el borde derecho de Confirmar y Corregir",
+   "esperado": "Ningún botón sobrepasa el ancho de la ventana (apilados bajo el dato)",
+   "obtenido": "botones dentro de la ventana en 390 y 360 px",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-144",
+   "hu": "HE-10 (HU-030)",
+   "criterio": "Estética y minimalismo · severidad 1",
+   "accion": "En 1440×900 medir «Tengo una duda» contra su tarjeta",
+   "esperado": "El botón no sobresale de su tarjeta",
+   "obtenido": "botón termina en 1384 px, tarjeta en 1408 px",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  },
+  {
+   "id": "PA-145",
+   "hu": "HE-12 (HU-001)",
+   "criterio": "Diagnóstico de errores · severidad 3",
+   "accion": "Provocar cada error de voz: red, permiso (reconocimiento y getUserMedia), sin micrófono, silencio",
+   "esperado": "Cada mensaje dice la causa y el paso a seguir, con salida por teclado",
+   "obtenido": "6 causas con mensaje específico",
+   "estado": "Cumple",
+   "nota": "Voz simulada: SpeechRecognition falso que entrega el texto indicado (el reconocimiento real de Chrome no se puede automatizar)"
+  },
+  {
+   "id": "PA-146",
+   "hu": "HE-13 (HU-025)",
+   "criterio": "Ayuda y documentación · severidad 2",
+   "accion": "Tocar «¿Qué hago aquí?»",
+   "esperado": "Explicación persistente dentro de la conversación (no un aviso temporal que tapa los botones)",
+   "obtenido": "sigue visible tras 5,5 s",
+   "estado": "Cumple",
+   "nota": "Automática (navegador real, sin simulaciones)"
+  }
+ ]
+}
