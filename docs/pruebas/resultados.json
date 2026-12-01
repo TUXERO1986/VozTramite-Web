@@ -1,6 +1,6 @@
 {
  "version": "1.1",
- "url": "http://localhost:8123/pages/index.html",
+ "url": "https://gegecam30.github.io/VozTramite-Pages/pages/index.html",
  "total": 146,
  "cumplen": 146,
  "filas": [
@@ -210,7 +210,7 @@
    "criterio": "CA-01 · Al abrir la aplicación, el sistema debe realizar una prueba rápida de latencia y velocidad de red en segundo plano.",
    "accion": "Abrir la app y esperar sin tocar nada; ver la petición de prueba y #/conexion",
    "esperado": "La app mide en segundo plano (pide una imagen pequeña) y deja el resultado en Conexión",
-   "obtenido": "petición de prueba=True, 'Conexión buena Medición automática al abrir. Una imagen pequeña tardó 10 ms (≈ 2'",
+   "obtenido": "petición de prueba=True, 'Conexión buena Medición automática al abrir. Una imagen pequeña tardó 20 ms (≈ 1'",
    "estado": "Cumple",
    "nota": "Automática (navegador real, sin simulaciones)"
   },
@@ -240,7 +240,7 @@
    "criterio": "CA-01 · Al abrir la aplicación, el sistema debe realizar una prueba rápida de latencia y velocidad de red en segundo plano.",
    "accion": "Complementaria · botón «Medir mi conexión»",
    "esperado": "Muestra el nivel de conexión con recomendación",
-   "obtenido": "Conexión buena Una imagen pequeña tardó 13 ms (≈ 22182 kbps). Puedes usar voz sin problema",
+   "obtenido": "Conexión buena Una imagen pequeña tardó 20 ms (≈ 14452 kbps). Puedes usar voz sin problema",
    "estado": "Cumple",
    "nota": "Automática (navegador real, sin simulaciones)"
   },
@@ -510,7 +510,7 @@
    "criterio": "CA-03",
    "accion": "Generar la constancia",
    "esperado": "Muestra código VT-AAAA-NNNNNN, entidad, trámite, fecha y estado de la gestión",
-   "obtenido": "VT-2026-569122",
+   "obtenido": "VT-2026-666381",
    "estado": "Cumple",
    "nota": "Automática (navegador real, sin simulaciones)"
   },
@@ -750,7 +750,7 @@
    "criterio": "CA-03",
    "accion": "Verificar la identidad y generar la constancia",
    "esperado": "El asistente confirma por voz cada acción lograda («verificada», «Preparé tu solicitud»)",
-   "obtenido": " 9. Paga el derecho de tramitación, lleva tu DNI a la agencia Cusco y muestra este código.",
+   "obtenido": " 6. Paga el derecho de tramitación, lleva tu DNI a la agencia Cusco y muestra este código.",
    "estado": "Cumple",
    "nota": "Automática; se lee el registro de la síntesis de voz"
   },
@@ -980,7 +980,7 @@
    "criterio": "CA-02",
    "accion": "Complementaria · Historial: flujo completo y «Ver resumen»",
    "esperado": "Aparece «En curso» y luego «Solicitud preparada» con el mismo código; el resumen respeta el modo privado",
-   "obtenido": "vacío=True, en curso=True, preparado=True (VT-2026-843805), resumen=True, privado=True",
+   "obtenido": "vacío=True, en curso=True, preparado=True (VT-2026-648910), resumen=True, privado=True",
    "estado": "Cumple",
    "nota": "Automática (navegador real, sin simulaciones)"
   },
@@ -1100,7 +1100,7 @@
    "criterio": "CA-01",
    "accion": "Generar la constancia",
    "esperado": "Se ve en la misma página con código VT-AAAA-NNNNNN, sin descargas",
-   "obtenido": "VT-2026-341804",
+   "obtenido": "VT-2026-494007",
    "estado": "Cumple",
    "nota": "Automática (navegador real, sin simulaciones)"
   },
@@ -1110,7 +1110,7 @@
    "criterio": "CA-02",
    "accion": "Revisar la constancia y leer el código QR con OpenCV",
    "esperado": "Muestra n.º de trámite, fecha, sede y un código QR que decodifica el n.º de trámite",
-   "obtenido": "campos=True, QR decodificado='VozTramite VT-2026-767462' (esperado 'VozTramite VT-2026-767462')",
+   "obtenido": "campos=True, QR decodificado='VozTramite VT-2026-515128' (esperado 'VozTramite VT-2026-515128')",
    "estado": "Cumple",
    "nota": "Automática; el QR se captura y se decodifica con cv2.QRCodeDetector"
   },
@@ -1120,7 +1120,7 @@
    "criterio": "CA-03",
    "accion": "En la constancia tocar «Escuchar resumen»",
    "esperado": "Lee por voz el resumen y el código",
-   "obtenido": "Listo. Preparé tu solicitud. Tu código es V T - 2 0 2 6 - 9 2 4 3 2 6. Paga el d",
+   "obtenido": "Listo. Preparé tu solicitud. Tu código es V T - 2 0 2 6 - 1 6 8 8 1 9. Paga el d",
    "estado": "Cumple",
    "nota": "Automática; lectura verificada en el registro de la síntesis"
   },
@@ -1170,7 +1170,7 @@
    "criterio": "CA-01",
    "accion": "Complementaria · antecedentes penales completo por teclado hasta la constancia",
    "esperado": "Constancia con S/ 40.40, canal como texto, historial y sin enlaces externos",
-   "obtenido": "variante=True, requisitos 3→5, costo=True, constancia=VT-2026-748705, canal=True, historial=True",
+   "obtenido": "variante=True, requisitos 3→5, costo=True, constancia=VT-2026-522950, canal=True, historial=True",
    "estado": "Cumple",
    "nota": "Automática (navegador real, sin simulaciones)"
   },

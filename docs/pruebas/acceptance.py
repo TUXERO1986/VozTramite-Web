@@ -272,7 +272,10 @@ with sync_playwright() as p:
     def _():
         pg = nuevo(b); fallos = []
         def probar(nombre):
-            n0 = len(dicho(pg)); vis = pg.is_visible("#t-repetir"); pg.click("#t-repetir"); pg.wait_for_timeout(150); n1 = len(dicho(pg))
+            n0 = len(dicho(pg)); vis = pg.is_visible("#t-repetir"); pg.click("#t-repetir"); n1 = n0
+            for _ in range(30):  # espera hasta 3 s a que se pida la lectura (la red de Pages puede retrasarla)
+                pg.wait_for_timeout(100); n1 = len(dicho(pg))
+                if n1 > n0: break
             if not vis or n1 <= n0: fallos.append(nombre)
         probar("trámite"); decir(pg, "quiero renovar mi dni"); pg.click('[data-acc="continuar"]'); pg.click('[data-acc="continuar"]'); probar("requisitos")
         probar("identidad"); pg.click('[data-acc="id-empezar"]'); resp_id(pg); resp_id(pg); pg.click('[data-acc="continuar"]'); probar("datos")

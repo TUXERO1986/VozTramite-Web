@@ -12,3 +12,9 @@ Desktop.ini
 
 # Archivos de depuración o logs (por si acaso)
 *.log
+# Configuración local de Claude Code
+.claude/
+
+# Python
+__pycache__/
+*.pyc
